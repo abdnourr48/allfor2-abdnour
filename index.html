@@ -1,0 +1,3535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master English Smartly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --accent: #3b82f6;
+      --accent-light: #60a5fa;
+      --text-light: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --success: #10b981;
+      --border: #334155;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, var(--bg-dark) 0%, #1a2332 100%);
+      color: var(--text-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .ar {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      text-align: right;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav .dots {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    nav .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    nav .dot.active {
+      background: var(--accent);
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Sections */
+    section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 0;
+      margin-top: 80px;
+    }
+
+    section.cover {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+      margin-top: 0;
+      padding: 4rem 1rem;
+    }
+
+    section.cover h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    section.cover .subtitle {
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    section.cover .author {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 3rem;
+    }
+
+    /* Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 30px rgba(59, 130, 246, 0.2);
+    }
+
+    /* Headers */
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--accent-light);
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text-light);
+    }
+
+    h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Unit Header */
+    .unit-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .level-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+      border-radius: 3px;
+      transition: width 0.5s ease;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    th, td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background: rgba(59, 130, 246, 0.05);
+    }
+
+    /* Dialogue */
+    .dialogue {
+      background: rgba(59, 130, 246, 0.05);
+      border-left: 4px solid var(--accent);
+      padding: 1.5rem;
+      margin: 1rem 0;
+      border-radius: 8px;
+    }
+
+    .speaker {
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Practice */
+    .practice-item {
+      background: rgba(16, 185, 129, 0.05);
+      padding: 1rem;
+      margin: 0.8rem 0;
+      border-radius: 8px;
+      border-left: 3px solid var(--success);
+    }
+
+    .mcq-option {
+      background: var(--border);
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .mcq-option:hover {
+      background: var(--accent);
+      padding-left: 1.2rem;
+    }
+
+    /* Tips */
+    .tips-list {
+      list-style: none;
+    }
+
+    .tips-list li {
+      padding: 0.8rem 0;
+      padding-left: 2rem;
+      position: relative;
+    }
+
+    .tips-list li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    /* Summary */
+    .summary-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+      border: 1px solid var(--success);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .summary-box ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .summary-box li {
+      padding: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .summary-box li:before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    /* Achievement */
+    .achievement {
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(59, 130, 246, 0.15) 100%);
+      border: 2px solid var(--success);
+      border-radius: 12px;
+      margin-top: 2rem;
+    }
+
+    .achievement-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .achievement-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    /* TOC */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .toc-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .toc-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2);
+    }
+
+    .toc-item-title {
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .toc-item-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Roadmap */
+    .roadmap {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .roadmap-stage {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .roadmap-marker {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .roadmap-content {
+      flex: 1;
+    }
+
+    .roadmap-content h4 {
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    /* Writing task */
+    .writing-task {
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px dashed var(--accent);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 1.5rem 0;
+    }
+
+    .writing-task h4 {
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    /* Introduction section */
+    .intro-content {
+      max-width: 800px;
+    }
+
+    .intro-content p {
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      section {
+        margin-top: 100px;
+        padding: 1.5rem 0;
+      }
+
+      section.cover h1 {
+        font-size: 2.5rem;
+      }
+
+      section.cover .subtitle {
+        font-size: 1.2rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      .card {
+        padding: 1.5rem;
+      }
+
+      .unit-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .roadmap-stage {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      table {
+        font-size: 0.9rem;
+      }
+
+      th, td {
+        padding: 0.7rem;
+      }
+
+      nav .dots {
+        gap: 0.3rem;
+      }
+
+      nav .dot {
+        width: 6px;
+        height: 6px;
+      }
+
+      nav .dot.active {
+        width: 18px;
+      }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* Hidden sections */
+    section {
+      display: none;
+    }
+
+    section.active {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="dots" id="navbar"></div>
+</nav>
+
+<!-- COVER -->
+<section class="cover active" id="section-0">
+  <div class="container">
+    <h1>Master English Smartly</h1>
+    <p class="subtitle ar">دليلك الذكي لتعلم اللغة الإنجليزية من الصفر إلى الاحتراف</p>
+    <div style="margin-top: 3rem;">
+      <p style="font-size: 1.1rem; color: var(--text-muted);">Learn English with confidence. Learn it smartly.</p>
+    </div>
+    <p class="author">By AI Learning System</p>
+  </div>
+</section>
+
+<!-- TABLE OF CONTENTS -->
+<section id="section-1">
+  <div class="container">
+    <h2>Table of Contents</h2>
+    <div class="toc-grid">
+      <div class="toc-item" onclick="goToSection(1)">
+        <div class="toc-item-title">📚 Introduction</div>
+        <div class="toc-item-desc">Why English matters and how to use this book</div>
+      </div>
+      <div class="toc-item" onclick="goToSection(2)">
+        <div class="toc-item-title">🗺️ Learning Roadmap</div>
+        <div class="toc-item-desc">Your journey from A0 to B1</div>
+      </div>
+      <div class="toc-item" onclick="goToSection(3)">
+        <div class="toc-item-title">Unit 1: Greetings & Basics</div>
+        <div class="toc-item-desc">Say hello, introduce yourself (A0)</div>
+      </div>
+      <div class="toc-item" onclick="goToSection(4)">
+        <div class="toc-item-title">Unit 2: Family & Home</div>
+        <div class="toc-item-desc">Talk about family and daily life (A0)</div>
+      </div>
+      <div class="toc-item" onclick="goToSection(5)">
+        <div class="toc-item-title">Unit 3: School & Routine</div>
+        <div class="toc-item-desc">Describe your school and habits (A1)</div>
+      </div>
+      <div class="toc-item" onclick="goToSection(6)">
+        <div class="toc-item-title">Unit 4: Food & Health</div>
+        <div class="toc-item-desc">Eat well, stay healthy (A1)</div>
+      </div>
+      <div class="toc-item" onclick="goToSection(7)">
+        <div class="toc-item-title">Unit 5: Shopping & Money</div>
+        <div class="toc-item-desc">Buy things, talk about prices (A1)</div>
+      </div>
+      <div class="toc-item" onclick="goToSection(8)">
+        <div class="toc-item-title">Unit 6: Travel & Places</div>
+        <div class="toc-item-desc">Go places, ask for directions (A2)</div>
+      </div>
+      <div class="toc-item" onclick="goToSection(9)">
+        <div class="toc-item-title">Unit 7: Technology & Internet</div>
+        <div class="toc-item-desc">Digital world explained (A2)</div>
+      </div>
+      <div class="toc-item" onclick="goToSection(10)">
+        <div class="toc-item-title">Unit 8: Work & Future</div>
+        <div class="toc-item-desc">Career, jobs, and goals (A2)</div>
+      </div>
+      <div class="toc-item" onclick="goToSection(11)">
+        <div class="toc-item-title">Unit 9: Opinions & Arguments</div>
+        <div class="toc-item-desc">Express views confidently (B1)</div>
+      </div>
+      <div class="toc-item" onclick="goToSection(12)">
+        <div class="toc-item-title">Unit 10: Global Topics</div>
+        <div class="toc-item-desc">Environment, society, change (B1)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section id="section-2">
+  <div class="container">
+    <div class="card">
+      <h2 class="ar">المقدمة: لماذا اللغة الإنجليزية؟</h2>
+      <div class="intro-content ar">
+        <p>
+          اللغة الإنجليزية أصبحت ضرورة حقيقية في عالمنا اليوم. تفتح لك أبوابًا للتعليم الجامعي، الوظائف الدولية، والثقافة العالمية. لكن أهمية أكبر: تعطيك حرية التعبير والتواصل مع ملايين الناس حول العالم.
+        </p>
+        <p>
+          هذا الكتاب ليس مثل الكتب التقليدية الممل. كل درس مبني على أساس واقعي: محادثات حقيقية، مفردات تستخدمها يوميًا، وتمارين عملية. تعلمك بذكاء، وليس بشكل ميكانيكي.
+        </p>
+        <p>
+          المسار واضح: من الصفر (A0) إلى مستوى متقدم (B1). في كل وحدة، تتعلم 20 كلمة جديدة، قاعدة نحوية مهمة، حوار واقعي، وتمارس ما تعلمت كتابةً. المفتاح: الاستمرارية. عشرون دقيقة يوميًا أفضل من ثلاث ساعات نادرة.
+        </p>
+        <h4>كيف تستخدم هذا الكتاب:</h4>
+        <ul style="list-style: none; padding-left: 0;">
+          <li>✓ اقرأ الوحدة كاملة بدون تسرع</li>
+          <li>✓ اكتب الكلمات الجديدة في دفتر خاص</li>
+          <li>✓ اقرأ الحوار بصوت عالٍ (حتى لو وحدك)</li>
+          <li>✓ أجب على التمارين بصدق قبل أن تتحقق من الإجابات</li>
+          <li>✓ كتابة المهمة الأخيرة ضرورية. لا تتخطها</li>
+          <li>✓ راجع الوحدة السابقة قبل الانتقال للجديدة</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING ROADMAP -->
+<section id="section-3">
+  <div class="container">
+    <h2>Your Learning Journey</h2>
+    <div class="roadmap">
+      <div class="roadmap-stage">
+        <div class="roadmap-marker">A0</div>
+        <div class="roadmap-content">
+          <h4>Foundation (Units 1-2)</h4>
+          <p>You learn basic greetings, introduce yourself, talk about family. These are your first 100 words. Everyone starts here.</p>
+        </div>
+      </div>
+      <div class="roadmap-stage">
+        <div class="roadmap-marker">A1</div>
+        <div class="roadmap-content">
+          <h4>Building (Units 3-5)</h4>
+          <p>Now you describe your daily routine, talk about food, shopping. You can form simple sentences with confidence.</p>
+        </div>
+      </div>
+      <div class="roadmap-stage">
+        <div class="roadmap-marker">A2</div>
+        <div class="roadmap-content">
+          <h4>Expansion (Units 6-8)</h4>
+          <p>You travel, describe places, understand technology, discuss jobs. Your vocabulary reaches 1500+ words. Real conversations happen.</p>
+        </div>
+      </div>
+      <div class="roadmap-stage">
+        <div class="roadmap-marker">B1</div>
+        <div class="roadmap-content">
+          <h4>Mastery (Units 9-10)</h4>
+          <p>You argue, express opinions, discuss global issues. You can write a proper paragraph with examples and reasons. You think in English.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIT 1 -->
+<section id="section-4">
+  <div class="container">
+    <div class="card">
+      <div class="unit-header">
+        <div>
+          <h2>Unit 1: Greetings & Basics<br><span class="ar">التحيات والأساسيات</span></h2>
+        </div>
+        <span class="level-badge">A0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 10%"></div>
+      </div>
+
+      <!-- VOCABULARY -->
+      <div style="margin-bottom: 2rem;">
+        <h3>📖 Vocabulary (20 Words)</h3>
+        <table>
+          <tr>
+            <th>English</th>
+            <th>Arabic</th>
+            <th>Example Sentence</th>
+          </tr>
+          <tr>
+            <td>hello</td>
+            <td class="ar">مرحبا</td>
+            <td>Hello, my name is Ahmed.</td>
+          </tr>
+          <tr>
+            <td>goodbye</td>
+            <td class="ar">وداعا</td>
+            <td>Goodbye, see you tomorrow.</td>
+          </tr>
+          <tr>
+            <td>name</td>
+            <td class="ar">اسم</td>
+            <td>What is your name?</td>
+          </tr>
+          <tr>
+            <td>nice</td>
+            <td class="ar">لطيف، جميل</td>
+            <td>Nice to meet you.</td>
+          </tr>
+          <tr>
+            <td>meet</td>
+            <td class="ar">يلتقي</td>
+            <td>I am happy to meet you.</td>
+          </tr>
+          <tr>
+            <td>you</td>
+            <td class="ar">أنت</td>
+            <td>How are you today?</td>
+          </tr>
+          <tr>
+            <td>I</td>
+            <td class="ar">أنا</td>
+            <td>I am fine.</td>
+          </tr>
+          <tr>
+            <td>am</td>
+            <td class="ar">أكون (أنا)</td>
+            <td>I am a student.</td>
+          </tr>
+          <tr>
+            <td>are</td>
+            <td class="ar">أنتم / أنتِ</td>
+            <td>You are very kind.</td>
+          </tr>
+          <tr>
+            <td>is</td>
+            <td class="ar">يكون (هو/هي)</td>
+            <td>He is my friend.</td>
+          </tr>
+          <tr>
+            <td>from</td>
+            <td class="ar">من</td>
+            <td>I am from Morocco.</td>
+          </tr>
+          <tr>
+            <td>country</td>
+            <td class="ar">دولة</td>
+            <td>Which country are you from?</td>
+          </tr>
+          <tr>
+            <td>thank you</td>
+            <td class="ar">شكرا لك</td>
+            <td>Thank you for your help.</td>
+          </tr>
+          <tr>
+            <td>please</td>
+            <td class="ar">من فضلك</td>
+            <td>Please sit down.</td>
+          </tr>
+          <tr>
+            <td>how</td>
+            <td class="ar">كيف</td>
+            <td>How are you?</td>
+          </tr>
+          <tr>
+            <td>good</td>
+            <td class="ar">جيد</td>
+            <td>I am good, thank you.</td>
+          </tr>
+          <tr>
+            <td>fine</td>
+            <td class="ar">بخير</td>
+            <td>I am fine today.</td>
+          </tr>
+          <tr>
+            <td>age</td>
+            <td class="ar">عمر</td>
+            <td>What is your age?</td>
+          </tr>
+          <tr>
+            <td>yes</td>
+            <td class="ar">نعم</td>
+            <td>Yes, I agree.</td>
+          </tr>
+          <tr>
+            <td>no</td>
+            <td class="ar">لا</td>
+            <td>No, I don't like it.</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- GRAMMAR -->
+      <div style="margin-bottom: 2rem;">
+        <h3>🎯 Grammar: Verb "to be" in Present</h3>
+        <div class="ar" style="background: rgba(59, 130, 246, 0.08); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+          <p><strong>الشرح:</strong> فعل "to be" (يكون) هو أهم فعل في الإنجليزية. يتغير حسب الضمير (من يفعل الفعل).</p>
+          <ul style="list-style: none; padding-left: 0; margin-top: 1rem;">
+            <li>✓ I am (أنا أكون)</li>
+            <li>✓ You are (أنت تكون)</li>
+            <li>✓ He/She/It is (هو/هي يكون)</li>
+            <li>✓ We are (نحن نكون)</li>
+            <li>✓ They are (هم يكونون)</li>
+          </ul>
+        </div>
+        <h4>Examples:</h4>
+        <div class="practice-item">
+          <strong>1. I am Ahmed.</strong><br>
+          أنا اسمي أحمد. (تقديم نفسك)
+        </div>
+        <div class="practice-item">
+          <strong>2. You are a student.</strong><br>
+          أنت طالب. (تصف شخص ثاني)
+        </div>
+        <div class="practice-item">
+          <strong>3. She is from Cairo.</strong><br>
+          هي من القاهرة. (تصف امرأة)
+        </div>
+        <div class="practice-item">
+          <strong>4. We are friends.</strong><br>
+          نحن أصدقاء. (تصف مجموعة)
+        </div>
+        <div class="practice-item">
+          <strong>5. They are teachers.</strong><br>
+          هم معلمون. (تصف ناس متعددين)
+        </div>
+      </div>
+
+      <!-- DIALOGUE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💬 Real-Life Dialogue</h3>
+        <div class="dialogue">
+          <div class="speaker">Fatima:</div>
+          <div>Hello! My name is Fatima. What is your name?</div>
+          <br>
+          <div class="speaker">Karim:</div>
+          <div>Hi Fatima! I am Karim. Nice to meet you.</div>
+          <br>
+          <div class="speaker">Fatima:</div>
+          <div>Nice to meet you too. Where are you from?</div>
+          <br>
+          <div class="speaker">Karim:</div>
+          <div>I am from Marrakech. How about you?</div>
+          <br>
+          <div class="speaker">Fatima:</div>
+          <div>I am from Rabat. Are you a student?</div>
+          <br>
+          <div class="speaker">Karim:</div>
+          <div>Yes, I am. What about you?</div>
+          <br>
+          <div class="speaker">Fatima:</div>
+          <div>Yes, I am a student too. Goodbye, Karim!</div>
+          <br>
+          <div class="speaker">Karim:</div>
+          <div>Goodbye, Fatima! See you soon.</div>
+        </div>
+        <div class="ar" style="margin-top: 1rem; padding: 1rem; background: rgba(16, 185, 129, 0.08); border-radius: 8px;">
+          <p><strong>الترجمة العربية:</strong></p>
+          <p><strong>فاطمة:</strong> مرحبا! اسمي فاطمة. ما اسمك أنت؟</p>
+          <p><strong>كريم:</strong> مرحبا فاطمة! أنا كريم. سعيد بلقائك.</p>
+          <p><strong>فاطمة:</strong> وأنا أيضا سعيدة. من أين أنت؟</p>
+          <p><strong>كريم:</strong> أنا من مراكش. أما أنت؟</p>
+          <p><strong>فاطمة:</strong> أنا من الرباط. هل أنت طالب؟</p>
+          <p><strong>كريم:</strong> نعم. وأنت؟</p>
+          <p><strong>فاطمة:</strong> نعم، أنا طالبة أيضا. وداعا يا كريم!</p>
+          <p><strong>كريم:</strong> وداعا يا فاطمة! أراك قريبا.</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>✏️ Practice Exercises</h3>
+        
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Fill in the blanks:</h4>
+          <div class="practice-item">
+            1. I ___ from Morocco. (am / are / is)
+          </div>
+          <div class="practice-item">
+            2. You ___ a good student. (am / are / is)
+          </div>
+          <div class="practice-item">
+            3. She ___ my friend. (am / are / is)
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Multiple Choice:</h4>
+          <div class="practice-item">
+            <strong>What do you say when you meet someone?</strong><br>
+            <div style="margin-top: 0.5rem;">
+              <div class="mcq-option">A) Goodbye</div>
+              <div class="mcq-option">B) Nice to meet you</div>
+              <div class="mcq-option">C) Thank you</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Translation (Arabic to English):</h4>
+          <div class="practice-item">
+            1. أنا من المغرب.
+          </div>
+          <div class="practice-item">
+            2. هي طالبة جيدة.
+          </div>
+        </div>
+      </div>
+
+      <!-- WRITING TASK -->
+      <div style="margin-bottom: 2rem;">
+        <div class="writing-task">
+          <h4>✍️ Writing Task</h4>
+          <p><strong>Introduce Yourself</strong></p>
+          <p>Write 5-6 sentences about yourself. Include: name, age, country/city, and whether you are a student.</p>
+          <p><em>Example: "Hello. My name is Hassan. I am 17 years old. I am from Fez, Morocco. I am a student. Nice to meet you."</em></p>
+        </div>
+      </div>
+
+      <!-- TIPS -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💡 Smart Learning Tips</h3>
+        <ul class="tips-list">
+          <li>Say "Hello, my name is..." in front of a mirror. This builds confidence.</li>
+          <li>Write the 20 new words on flashcards. Carry them everywhere.</li>
+          <li>Listen to greetings in English online. Train your ear.</li>
+          <li>Practice saying "I am from..." with your real information.</li>
+          <li>Don't translate word by word. Listen to the flow.</li>
+        </ul>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="summary-box">
+        <h3>📋 Unit Summary</h3>
+        <ul>
+          <li>You learned 20 basic words about greetings and identity.</li>
+          <li>Verb "to be" changes: I am, you are, he/she/it is.</li>
+          <li>You can introduce yourself and ask basic questions.</li>
+          <li>Practice the dialogue every day until it feels natural.</li>
+        </ul>
+      </div>
+
+      <!-- ACHIEVEMENT -->
+      <div class="achievement">
+        <div class="achievement-icon">🎉</div>
+        <div class="achievement-text">Unit 1 Completed ✅</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIT 2 -->
+<section id="section-5">
+  <div class="container">
+    <div class="card">
+      <div class="unit-header">
+        <div>
+          <h2>Unit 2: Family & Home<br><span class="ar">الأسرة والمنزل</span></h2>
+        </div>
+        <span class="level-badge">A0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 20%"></div>
+      </div>
+
+      <!-- VOCABULARY -->
+      <div style="margin-bottom: 2rem;">
+        <h3>📖 Vocabulary (20 Words)</h3>
+        <table>
+          <tr>
+            <th>English</th>
+            <th>Arabic</th>
+            <th>Example Sentence</th>
+          </tr>
+          <tr>
+            <td>mother</td>
+            <td class="ar">أم</td>
+            <td>My mother is a teacher.</td>
+          </tr>
+          <tr>
+            <td>father</td>
+            <td class="ar">أب</td>
+            <td>My father works in an office.</td>
+          </tr>
+          <tr>
+            <td>sister</td>
+            <td class="ar">أخت</td>
+            <td>My sister is 15 years old.</td>
+          </tr>
+          <tr>
+            <td>brother</td>
+            <td class="ar">أخ</td>
+            <td>My brother plays football.</td>
+          </tr>
+          <tr>
+            <td>grandmother</td>
+            <td class="ar">جدة</td>
+            <td>My grandmother is very kind.</td>
+          </tr>
+          <tr>
+            <td>grandfather</td>
+            <td class="ar">جد</td>
+            <td>My grandfather loves to read.</td>
+          </tr>
+          <tr>
+            <td>house</td>
+            <td class="ar">بيت</td>
+            <td>I live in a big house.</td>
+          </tr>
+          <tr>
+            <td>room</td>
+            <td class="ar">غرفة</td>
+            <td>My room is blue.</td>
+          </tr>
+          <tr>
+            <td>kitchen</td>
+            <td class="ar">مطبخ</td>
+            <td>We cook food in the kitchen.</td>
+          </tr>
+          <tr>
+            <td>bedroom</td>
+            <td class="ar">غرفة نوم</td>
+            <td>I sleep in my bedroom.</td>
+          </tr>
+          <tr>
+            <td>bathroom</td>
+            <td class="ar">حمام</td>
+            <td>The bathroom is clean.</td>
+          </tr>
+          <tr>
+            <td>living room</td>
+            <td class="ar">غرفة المعيشة</td>
+            <td>We watch TV in the living room.</td>
+          </tr>
+          <tr>
+            <td>table</td>
+            <td class="ar">طاولة</td>
+            <td>We eat at the table.</td>
+          </tr>
+          <tr>
+            <td>chair</td>
+            <td class="ar">كرسي</td>
+            <td>Please sit on this chair.</td>
+          </tr>
+          <tr>
+            <td>bed</td>
+            <td class="ar">سرير</td>
+            <td>My bed is very comfortable.</td>
+          </tr>
+          <tr>
+            <td>door</td>
+            <td class="ar">باب</td>
+            <td>Close the door, please.</td>
+          </tr>
+          <tr>
+            <td>window</td>
+            <td class="ar">نافذة</td>
+            <td>There is a big window.</td>
+          </tr>
+          <tr>
+            <td>family</td>
+            <td class="ar">عائلة</td>
+            <td>My family is very happy.</td>
+          </tr>
+          <tr>
+            <td>love</td>
+            <td class="ar">يحب</td>
+            <td>I love my family.</td>
+          </tr>
+          <tr>
+            <td>help</td>
+            <td class="ar">يساعد</td>
+            <td>I help my mother every day.</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- GRAMMAR -->
+      <div style="margin-bottom: 2rem;">
+        <h3>🎯 Grammar: Possessive Adjectives (My, Your, His, Her)</h3>
+        <div class="ar" style="background: rgba(59, 130, 246, 0.08); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+          <p><strong>الشرح:</strong> الصفات الملكية تخبرنا عمّن ينتمي الشيء. تتغير حسب صاحب الشيء.</p>
+          <ul style="list-style: none; padding-left: 0; margin-top: 1rem;">
+            <li>✓ My (ملكي / ملكي)</li>
+            <li>✓ Your (ملكك)</li>
+            <li>✓ His (ملكه)</li>
+            <li>✓ Her (ملكها)</li>
+            <li>✓ Our (ملكنا)</li>
+            <li>✓ Their (ملكهم)</li>
+          </ul>
+        </div>
+        <h4>Examples:</h4>
+        <div class="practice-item">
+          <strong>1. My mother is kind.</strong><br>
+          أمي لطيفة.
+        </div>
+        <div class="practice-item">
+          <strong>2. Your house is big.</strong><br>
+          بيتك كبير.
+        </div>
+        <div class="practice-item">
+          <strong>3. His father works here.</strong><br>
+          والده يعمل هنا.
+        </div>
+        <div class="practice-item">
+          <strong>4. Her room is beautiful.</strong><br>
+          غرفتها جميلة.
+        </div>
+        <div class="practice-item">
+          <strong>5. Their family is large.</strong><br>
+          عائلتهم كبيرة.
+        </div>
+      </div>
+
+      <!-- DIALOGUE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💬 Real-Life Dialogue</h3>
+        <div class="dialogue">
+          <div class="speaker">Amina:</div>
+          <div>Tell me about your family. How many brothers do you have?</div>
+          <br>
+          <div class="speaker">Youssef:</div>
+          <div>I have two brothers and one sister. My family is big.</div>
+          <br>
+          <div class="speaker">Amina:</div>
+          <div>What do your parents do?</div>
+          <br>
+          <div class="speaker">Youssef:</div>
+          <div>My father is a doctor. My mother is a teacher.</div>
+          <br>
+          <div class="speaker">Amina:</div>
+          <div>That is nice. Do you live in a house or an apartment?</div>
+          <br>
+          <div class="speaker">Youssef:</div>
+          <div>We live in a house. It has five rooms.</div>
+          <br>
+          <div class="speaker">Amina:</div>
+          <div>Do you help your mother at home?</div>
+          <br>
+          <div class="speaker">Youssef:</div>
+          <div>Yes, I help her in the kitchen and garden every day.</div>
+        </div>
+        <div class="ar" style="margin-top: 1rem; padding: 1rem; background: rgba(16, 185, 129, 0.08); border-radius: 8px;">
+          <p><strong>الترجمة العربية:</strong></p>
+          <p><strong>أمينة:</strong> حدثني عن عائلتك. كم أخ لديك؟</p>
+          <p><strong>يوسف:</strong> لدي أخوان وأخت واحدة. عائلتي كبيرة.</p>
+          <p><strong>أمينة:</strong> ماذا يفعل والداك؟</p>
+          <p><strong>يوسف:</strong> أبي طبيب. أمي معلمة.</p>
+          <p><strong>أمينة:</strong> هذا جميل. هل تسكنون في بيت أم شقة؟</p>
+          <p><strong>يوسف:</strong> نسكن في بيت. فيه خمس غرف.</p>
+          <p><strong>أمينة:</strong> هل تساعد أمك في البيت؟</p>
+          <p><strong>يوسف:</strong> نعم، أساعدها في المطبخ والحديقة كل يوم.</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>✏️ Practice Exercises</h3>
+        
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Fill in the blanks (with possessive adjectives):</h4>
+          <div class="practice-item">
+            1. ___ mother is a doctor. (My / Your / His)
+          </div>
+          <div class="practice-item">
+            2. ___ house has a big garden. (Your / His / Her)
+          </div>
+          <div class="practice-item">
+            3. ___ family is happy. (My / Their / Her)
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Multiple Choice:</h4>
+          <div class="practice-item">
+            <strong>What room do we cook in?</strong><br>
+            <div style="margin-top: 0.5rem;">
+              <div class="mcq-option">A) Kitchen</div>
+              <div class="mcq-option">B) Bedroom</div>
+              <div class="mcq-option">C) Living room</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Translation (Arabic to English):</h4>
+          <div class="practice-item">
+            1. أختي تحب الرسم.
+          </div>
+          <div class="practice-item">
+            2. بيتنا كبير وجميل.
+          </div>
+        </div>
+      </div>
+
+      <!-- WRITING TASK -->
+      <div style="margin-bottom: 2rem;">
+        <div class="writing-task">
+          <h4>✍️ Writing Task</h4>
+          <p><strong>Describe Your Family</strong></p>
+          <p>Write 6-8 sentences about your family. Include their names, their jobs, and what you like about them.</p>
+          <p><em>Example: "I have a family of five people. My mother is a teacher. My father works in a bank. I have a brother and a sister. My family is very kind and happy. We live in a nice house."</em></p>
+        </div>
+      </div>
+
+      <!-- TIPS -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💡 Smart Learning Tips</h3>
+        <ul class="tips-list">
+          <li>Draw your family tree in English. Label each person.</li>
+          <li>Practice: "My father is..." "My mother is..." 10 times daily.</li>
+          <li>Take a photo of your room. Describe it in English.</li>
+          <li>Memorize the pattern: My/Your/His/Her + noun.</li>
+          <li>Think in English about your home. What is in each room?</li>
+        </ul>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="summary-box">
+        <h3>📋 Unit Summary</h3>
+        <ul>
+          <li>You learned 20 words about family and house.</li>
+          <li>Possessive adjectives: My, Your, His, Her, Our, Their.</li>
+          <li>You can describe your family members and your home.</li>
+          <li>Practice using these words in real sentences every day.</li>
+        </ul>
+      </div>
+
+      <!-- ACHIEVEMENT -->
+      <div class="achievement">
+        <div class="achievement-icon">🎉</div>
+        <div class="achievement-text">Unit 2 Completed ✅</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIT 3 -->
+<section id="section-6">
+  <div class="container">
+    <div class="card">
+      <div class="unit-header">
+        <div>
+          <h2>Unit 3: School & Routine<br><span class="ar">المدرسة والروتين اليومي</span></h2>
+        </div>
+        <span class="level-badge">A1</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 30%"></div>
+      </div>
+
+      <!-- VOCABULARY -->
+      <div style="margin-bottom: 2rem;">
+        <h3>📖 Vocabulary (20 Words)</h3>
+        <table>
+          <tr>
+            <th>English</th>
+            <th>Arabic</th>
+            <th>Example Sentence</th>
+          </tr>
+          <tr>
+            <td>school</td>
+            <td class="ar">مدرسة</td>
+            <td>I go to school every day.</td>
+          </tr>
+          <tr>
+            <td>class</td>
+            <td class="ar">فصل / حصة</td>
+            <td>My class has 30 students.</td>
+          </tr>
+          <tr>
+            <td>teacher</td>
+            <td class="ar">معلم</td>
+            <td>My English teacher is very good.</td>
+          </tr>
+          <tr>
+            <td>student</td>
+            <td class="ar">طالب</td>
+            <td>I am a student in high school.</td>
+          </tr>
+          <tr>
+            <td>book</td>
+            <td class="ar">كتاب</td>
+            <td>I read my English book every day.</td>
+          </tr>
+          <tr>
+            <td>notebook</td>
+            <td class="ar">دفتر</td>
+            <td>I write in my notebook in class.</td>
+          </tr>
+          <tr>
+            <td>pen</td>
+            <td class="ar">قلم</td>
+            <td>Do you have a pen?</td>
+          </tr>
+          <tr>
+            <td>pencil</td>
+            <td class="ar">قلم رصاص</td>
+            <td>I write with a pencil.</td>
+          </tr>
+          <tr>
+            <td>desk</td>
+            <td class="ar">مكتب / طاولة</td>
+            <td>My desk is near the window.</td>
+          </tr>
+          <tr>
+            <td>homework</td>
+            <td class="ar">واجب</td>
+            <td>I do my homework after school.</td>
+          </tr>
+          <tr>
+            <td>study</td>
+            <td class="ar">يذاكر</td>
+            <td>I study English and math.</td>
+          </tr>
+          <tr>
+            <td>morning</td>
+            <td class="ar">صباح</td>
+            <td>I wake up in the morning.</td>
+          </tr>
+          <tr>
+            <td>afternoon</td>
+            <td class="ar">بعد الظهر</td>
+            <td>I play football in the afternoon.</td>
+          </tr>
+          <tr>
+            <td>evening</td>
+            <td class="ar">مساء</td>
+            <td>I do homework in the evening.</td>
+          </tr>
+          <tr>
+            <td>wake up</td>
+            <td class="ar">يستيقظ</td>
+            <td>I wake up at 6 o'clock.</td>
+          </tr>
+          <tr>
+            <td>sleep</td>
+            <td class="ar">ينام</td>
+            <td>I sleep at 10 o'clock.</td>
+          </tr>
+          <tr>
+            <td>eat breakfast</td>
+            <td class="ar">يتناول الفطور</td>
+            <td>I eat breakfast before school.</td>
+          </tr>
+          <tr>
+            <td>go to school</td>
+            <td class="ar">يذهب إلى المدرسة</td>
+            <td>I go to school at 8 o'clock.</td>
+          </tr>
+          <tr>
+            <td>come home</td>
+            <td class="ar">يعود إلى البيت</td>
+            <td>I come home at 3 o'clock.</td>
+          </tr>
+          <tr>
+            <td>day</td>
+            <td class="ar">يوم</td>
+            <td>Every day is different.</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- GRAMMAR -->
+      <div style="margin-bottom: 2rem;">
+        <h3>🎯 Grammar: Simple Present Tense (Habits & Routines)</h3>
+        <div class="ar" style="background: rgba(59, 130, 246, 0.08); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+          <p><strong>الشرح:</strong> نستخدم Simple Present لنتحدث عن الأشياء التي نفعلها كل يوم أو بشكل منتظم. الفعل يتغير حسب الضمير.</p>
+          <ul style="list-style: none; padding-left: 0; margin-top: 1rem;">
+            <li>✓ I/You/We/They + verb (go, play, study)</li>
+            <li>✓ He/She/It + verb + s (goes, plays, studies)</li>
+          </ul>
+        </div>
+        <h4>Examples:</h4>
+        <div class="practice-item">
+          <strong>1. I wake up at 7 o'clock.</strong><br>
+          أستيقظ الساعة السابعة.
+        </div>
+        <div class="practice-item">
+          <strong>2. He goes to school every day.</strong><br>
+          يذهب إلى المدرسة كل يوم.
+        </div>
+        <div class="practice-item">
+          <strong>3. She studies English and math.</strong><br>
+          تدرس الإنجليزية والرياضيات.
+        </div>
+        <div class="practice-item">
+          <strong>4. We eat lunch at noon.</strong><br>
+          نتناول الغداء في الظهيرة.
+        </div>
+        <div class="practice-item">
+          <strong>5. They come home at 4 o'clock.</strong><br>
+          يعودون إلى البيت الساعة الرابعة.
+        </div>
+      </div>
+
+      <!-- DIALOGUE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💬 Real-Life Dialogue</h3>
+        <div class="dialogue">
+          <div class="speaker">Sara:</div>
+          <div>What time do you wake up?</div>
+          <br>
+          <div class="speaker">Hamza:</div>
+          <div>I wake up at 6:30 every morning. Then I eat breakfast.</div>
+          <br>
+          <div class="speaker">Sara:</div>
+          <div>What time do you go to school?</div>
+          <br>
+          <div class="speaker">Hamza:</div>
+          <div>I go to school at 8 o'clock. My class starts at 8:30.</div>
+          <br>
+          <div class="speaker">Sara:</div>
+          <div>What do you do after school?</div>
+          <br>
+          <div class="speaker">Hamza:</div>
+          <div>I play football with my friends. Then I come home at 5 o'clock.</div>
+          <br>
+          <div class="speaker">Sara:</div>
+          <div>Do you study at home?</div>
+          <br>
+          <div class="speaker">Hamza:</div>
+          <div>Yes, I do my homework in the evening. I sleep at 10 o'clock.</div>
+        </div>
+        <div class="ar" style="margin-top: 1rem; padding: 1rem; background: rgba(16, 185, 129, 0.08); border-radius: 8px;">
+          <p><strong>الترجمة العربية:</strong></p>
+          <p><strong>سارة:</strong> في أي وقت تستيقظ؟</p>
+          <p><strong>حمزة:</strong> أستيقظ الساعة 6:30 كل صباح. ثم أتناول الفطور.</p>
+          <p><strong>سارة:</strong> في أي وقت تذهب إلى المدرسة؟</p>
+          <p><strong>حمزة:</strong> أذهب الساعة 8 صباحا. فصلي يبدأ الساعة 8:30.</p>
+          <p><strong>سارة:</strong> ماذا تفعل بعد المدرسة؟</p>
+          <p><strong>حمزة:</strong> ألعب كرة قدم مع أصدقائي. ثم أعود إلى البيت الساعة 5.</p>
+          <p><strong>سارة:</strong> هل تذاكر في البيت؟</p>
+          <p><strong>حمزة:</strong> نعم، أفعل واجبي في المساء. أنام الساعة 10.</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>✏️ Practice Exercises</h3>
+        
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Fill in the blanks (Simple Present):</h4>
+          <div class="practice-item">
+            1. I ___ to school every day. (go / goes)
+          </div>
+          <div class="practice-item">
+            2. He ___ football in the afternoon. (play / plays)
+          </div>
+          <div class="practice-item">
+            3. We ___ homework at home. (do / does)
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Multiple Choice:</h4>
+          <div class="practice-item">
+            <strong>When does Hamza wake up?</strong><br>
+            <div style="margin-top: 0.5rem;">
+              <div class="mcq-option">A) 5:30</div>
+              <div class="mcq-option">B) 6:30</div>
+              <div class="mcq-option">C) 7:30</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Translation (Arabic to English):</h4>
+          <div class="practice-item">
+            1. أذهب إلى المدرسة الساعة الثامنة.
+          </div>
+          <div class="practice-item">
+            2. أعود إلى البيت بعد المدرسة.
+          </div>
+        </div>
+      </div>
+
+      <!-- WRITING TASK -->
+      <div style="margin-bottom: 2rem;">
+        <div class="writing-task">
+          <h4>✍️ Writing Task</h4>
+          <p><strong>Describe Your Daily Routine</strong></p>
+          <p>Write 8-10 sentences about your typical school day. Include when you wake up, go to school, study, play, and sleep.</p>
+          <p><em>Example: "I wake up at 7 o'clock in the morning. I eat breakfast and then go to school. My classes start at 8:30..."</em></p>
+        </div>
+      </div>
+
+      <!-- TIPS -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💡 Smart Learning Tips</h3>
+        <ul class="tips-list">
+          <li>Write your schedule on a paper. Use English verbs only.</li>
+          <li>Practice: "I wake up... I go... I study..." every morning.</li>
+          <li>Tell your routine to a friend in English.</li>
+          <li>Remember: he/she/it needs an 's' at the end of the verb.</li>
+          <li>Use time words: in the morning, at 8 o'clock, after school.</li>
+        </ul>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="summary-box">
+        <h3>📋 Unit Summary</h3>
+        <ul>
+          <li>You learned 20 words about school and daily routine.</li>
+          <li>Simple Present is for habits: I go, he goes, they study.</li>
+          <li>You can describe what you do every day.</li>
+          <li>Practice your routine in English every single day.</li>
+        </ul>
+      </div>
+
+      <!-- ACHIEVEMENT -->
+      <div class="achievement">
+        <div class="achievement-icon">🎉</div>
+        <div class="achievement-text">Unit 3 Completed ✅</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIT 4 -->
+<section id="section-7">
+  <div class="container">
+    <div class="card">
+      <div class="unit-header">
+        <div>
+          <h2>Unit 4: Food & Health<br><span class="ar">الطعام والصحة</span></h2>
+        </div>
+        <span class="level-badge">A1</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 40%"></div>
+      </div>
+
+      <!-- VOCABULARY -->
+      <div style="margin-bottom: 2rem;">
+        <h3>📖 Vocabulary (20 Words)</h3>
+        <table>
+          <tr>
+            <th>English</th>
+            <th>Arabic</th>
+            <th>Example Sentence</th>
+          </tr>
+          <tr>
+            <td>food</td>
+            <td class="ar">طعام</td>
+            <td>I love healthy food.</td>
+          </tr>
+          <tr>
+            <td>apple</td>
+            <td class="ar">تفاح</td>
+            <td>An apple a day is good for you.</td>
+          </tr>
+          <tr>
+            <td>bread</td>
+            <td class="ar">خبز</td>
+            <td>I eat bread with breakfast.</td>
+          </tr>
+          <tr>
+            <td>chicken</td>
+            <td class="ar">دجاج</td>
+            <td>Do you like chicken?</td>
+          </tr>
+          <tr>
+            <td>rice</td>
+            <td class="ar">أرز</td>
+            <td>We eat rice with every meal.</td>
+          </tr>
+          <tr>
+            <td>water</td>
+            <td class="ar">ماء</td>
+            <td>Drink a lot of water daily.</td>
+          </tr>
+          <tr>
+            <td>milk</td>
+            <td class="ar">حليب</td>
+            <td>I drink milk in the morning.</td>
+          </tr>
+          <tr>
+            <td>orange</td>
+            <td class="ar">برتقال</td>
+            <td>Orange juice is delicious.</td>
+          </tr>
+          <tr>
+            <td>vegetable</td>
+            <td class="ar">خضار</td>
+            <td>Eat more vegetables for health.</td>
+          </tr>
+          <tr>
+            <td>fish</td>
+            <td class="ar">سمك</td>
+            <td>Fish is very healthy.</td>
+          </tr>
+          <tr>
+            <td>egg</td>
+            <td class="ar">بيضة</td>
+            <td>I eat eggs for breakfast.</td>
+          </tr>
+          <tr>
+            <td>cheese</td>
+            <td class="ar">جبن</td>
+            <td>Do you like cheese?</td>
+          </tr>
+          <tr>
+            <td>sugar</td>
+            <td class="ar">سكر</td>
+            <td>Too much sugar is bad for you.</td>
+          </tr>
+          <tr>
+            <td>salt</td>
+            <td class="ar">ملح</td>
+            <td>Use a little salt in cooking.</td>
+          </tr>
+          <tr>
+            <td>healthy</td>
+            <td class="ar">صحي</td>
+            <td>This meal is very healthy.</td>
+          </tr>
+          <tr>
+            <td>exercise</td>
+            <td class="ar">تمرين رياضي</td>
+            <td>I exercise three times a week.</td>
+          </tr>
+          <tr>
+            <td>doctor</td>
+            <td class="ar">طبيب</td>
+            <td>I go to the doctor once a year.</td>
+          </tr>
+          <tr>
+            <td>sick</td>
+            <td class="ar">مريض</td>
+            <td>I am not sick today.</td>
+          </tr>
+          <tr>
+            <td>tired</td>
+            <td class="ar">متعب</td>
+            <td>I feel tired after work.</td>
+          </tr>
+          <tr>
+            <td>happy</td>
+            <td class="ar">سعيد</td>
+            <td>I am happy when I exercise.</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- GRAMMAR -->
+      <div style="margin-bottom: 2rem;">
+        <h3>🎯 Grammar: Like/Love + Noun (Preferences)</h3>
+        <div class="ar" style="background: rgba(59, 130, 246, 0.08); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+          <p><strong>الشرح:</strong> نستخدم "like" و "love" لنقول ما نحب. "Like" معناها "أحب بشكل طبيعي" و "love" معناها "أحب كثيرا جدا".</p>
+          <p style="margin-top: 0.8rem;"><strong>الصيغة:</strong> Subject + like/love + noun</p>
+        </div>
+        <h4>Examples:</h4>
+        <div class="practice-item">
+          <strong>1. I like apples.</strong><br>
+          أنا أحب التفاح.
+        </div>
+        <div class="practice-item">
+          <strong>2. She loves chicken.</strong><br>
+          هي تحب الدجاج كثيرا.
+        </div>
+        <div class="practice-item">
+          <strong>3. He likes exercise.</strong><br>
+          هو يحب التمرين الرياضي.
+        </div>
+        <div class="practice-item">
+          <strong>4. We like healthy food.</strong><br>
+          نحن نحب الطعام الصحي.
+        </div>
+        <div class="practice-item">
+          <strong>5. They love water.</strong><br>
+          هم يحبون الماء كثيرا.
+        </div>
+      </div>
+
+      <!-- DIALOGUE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💬 Real-Life Dialogue</h3>
+        <div class="dialogue">
+          <div class="speaker">Mother:</div>
+          <div>Do you like this food?</div>
+          <br>
+          <div class="speaker">Rania:</div>
+          <div>Yes, Mom, I love it. The rice is very good.</div>
+          <br>
+          <div class="speaker">Mother:</div>
+          <div>Eat the vegetables too. They are healthy.</div>
+          <br>
+          <div class="speaker">Rania:</div>
+          <div>OK, I like vegetables. They are delicious.</div>
+          <br>
+          <div class="speaker">Mother:</div>
+          <div>Drink your milk. It is good for your bones.</div>
+          <br>
+          <div class="speaker">Rania:</div>
+          <div>I love milk. After dinner, can I eat fruit?</div>
+          <br>
+          <div class="speaker">Mother:</div>
+          <div>Of course. Apples are very healthy for you.</div>
+        </div>
+        <div class="ar" style="margin-top: 1rem; padding: 1rem; background: rgba(16, 185, 129, 0.08); border-radius: 8px;">
+          <p><strong>الترجمة العربية:</strong></p>
+          <p><strong>الأم:</strong> هل تحبين هذا الطعام؟</p>
+          <p><strong>رانيا:</strong> نعم يا أمي، أنا أحبه. الأرز جميل جدا.</p>
+          <p><strong>الأم:</strong> كلي الخضار أيضا. هي صحية.</p>
+          <p><strong>رانيا:</strong> حسنا، أنا أحب الخضار. هي لذيذة.</p>
+          <p><strong>الأم:</strong> اشربي الحليب. هو جيد لعظامك.</p>
+          <p><strong>رانيا:</strong> أنا أحب الحليب. بعد العشاء، هل يمكن أن آكل فاكهة؟</p>
+          <p><strong>الأم:</strong> بالطبع. التفاح صحي جدا لك.</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>✏️ Practice Exercises</h3>
+        
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Fill in the blanks (like/love):</h4>
+          <div class="practice-item">
+            1. I ___ healthy food. (like / love)
+          </div>
+          <div class="practice-item">
+            2. She ___ chicken and rice. (like / loves)
+          </div>
+          <div class="practice-item">
+            3. We ___ drinking water. (like / loves)
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Multiple Choice:</h4>
+          <div class="practice-item">
+            <strong>What is good for your bones?</strong><br>
+            <div style="margin-top: 0.5rem;">
+              <div class="mcq-option">A) Sugar</div>
+              <div class="mcq-option">B) Milk</div>
+              <div class="mcq-option">C) Salt</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Translation (Arabic to English):</h4>
+          <div class="practice-item">
+            1. أنا أحب التفاح والبرتقال.
+          </div>
+          <div class="practice-item">
+            2. هي تحب الطعام الصحي.
+          </div>
+        </div>
+      </div>
+
+      <!-- WRITING TASK -->
+      <div style="margin-bottom: 2rem;">
+        <div class="writing-task">
+          <h4>✍️ Writing Task</h4>
+          <p><strong>What Do You Eat?</strong></p>
+          <p>Write 8-10 sentences about food you like and eat. Include breakfast, lunch, and dinner foods.</p>
+          <p><em>Example: "I like healthy food. For breakfast, I eat bread and eggs. I drink milk every day. For lunch, I eat chicken and rice..."</em></p>
+        </div>
+      </div>
+
+      <!-- TIPS -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💡 Smart Learning Tips</h3>
+        <ul class="tips-list">
+          <li>Make a list of food you like. Write it in English.</li>
+          <li>Practice: "I like... I love... She likes..." with real foods.</li>
+          <li>Remember: like/love + noun (not like eating).</li>
+          <li>Tell your family your food preferences in English.</li>
+          <li>Try eating something new and describe it in English.</li>
+        </ul>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="summary-box">
+        <h3>📋 Unit Summary</h3>
+        <ul>
+          <li>You learned 20 words about food and health.</li>
+          <li>Use "like" and "love" to express your preferences.</li>
+          <li>You can say what foods you like and why.</li>
+          <li>Practice these words with real food you eat.</li>
+        </ul>
+      </div>
+
+      <!-- ACHIEVEMENT -->
+      <div class="achievement">
+        <div class="achievement-icon">🎉</div>
+        <div class="achievement-text">Unit 4 Completed ✅</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIT 5 -->
+<section id="section-8">
+  <div class="container">
+    <div class="card">
+      <div class="unit-header">
+        <div>
+          <h2>Unit 5: Shopping & Money<br><span class="ar">التسوق والمال</span></h2>
+        </div>
+        <span class="level-badge">A1</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 50%"></div>
+      </div>
+
+      <!-- VOCABULARY -->
+      <div style="margin-bottom: 2rem;">
+        <h3>📖 Vocabulary (20 Words)</h3>
+        <table>
+          <tr>
+            <th>English</th>
+            <th>Arabic</th>
+            <th>Example Sentence</th>
+          </tr>
+          <tr>
+            <td>shop / store</td>
+            <td class="ar">متجر / دكان</td>
+            <td>I go to the shop on Saturday.</td>
+          </tr>
+          <tr>
+            <td>buy</td>
+            <td class="ar">يشتري</td>
+            <td>I buy clothes and books.</td>
+          </tr>
+          <tr>
+            <td>sell</td>
+            <td class="ar">يبيع</td>
+            <td>This shop sells good quality items.</td>
+          </tr>
+          <tr>
+            <td>price</td>
+            <td class="ar">سعر</td>
+            <td>The price is very high.</td>
+          </tr>
+          <tr>
+            <td>money</td>
+            <td class="ar">مال</td>
+            <td>I have 200 dirhams.</td>
+          </tr>
+          <tr>
+            <td>wallet</td>
+            <td class="ar">محفظة</td>
+            <td>My wallet is in my bag.</td>
+          </tr>
+          <tr>
+            <td>cash</td>
+            <td class="ar">نقود</td>
+            <td>Do you have cash?</td>
+          </tr>
+          <tr>
+            <td>card</td>
+            <td class="ar">بطاقة</td>
+            <td>I pay with a card.</td>
+          </tr>
+          <tr>
+            <td>expensive</td>
+            <td class="ar">غالي</td>
+            <td>This is too expensive for me.</td>
+          </tr>
+          <tr>
+            <td>cheap</td>
+            <td class="ar">رخيص</td>
+            <td>These clothes are very cheap.</td>
+          </tr>
+          <tr>
+            <td>clothes</td>
+            <td class="ar">ملابس</td>
+            <td>I need to buy new clothes.</td>
+          </tr>
+          <tr>
+            <td>shirt</td>
+            <td class="ar">قميص</td>
+            <td>I like this blue shirt.</td>
+          </tr>
+          <tr>
+            <td>pants</td>
+            <td class="ar">بنطال</td>
+            <td>Where are the pants?</td>
+          </tr>
+          <tr>
+            <td>shoes</td>
+            <td class="ar">أحذية</td>
+            <td>My shoes are black.</td>
+          </tr>
+          <tr>
+            <td>hat</td>
+            <td class="ar">قبعة</td>
+            <td>I wear a hat in summer.</td>
+          </tr>
+          <tr>
+            <td>bag</td>
+            <td class="ar">حقيبة</td>
+            <td>My bag is very big.</td>
+          </tr>
+          <tr>
+            <td>pay</td>
+            <td class="ar">يدفع</td>
+            <td>I pay 50 dirhams.</td>
+          </tr>
+          <tr>
+            <td>change</td>
+            <td class="ar">فكة، باقي</td>
+            <td>Here is your change.</td>
+          </tr>
+          <tr>
+            <td>discount</td>
+            <td class="ar">خصم</td>
+            <td>There is a 20% discount.</td>
+          </tr>
+          <tr>
+            <td>size</td>
+            <td class="ar">حجم</td>
+            <td>What is your size?</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- GRAMMAR -->
+      <div style="margin-bottom: 2rem;">
+        <h3>🎯 Grammar: How Much + Singular / How Many + Plural</h3>
+        <div class="ar" style="background: rgba(59, 130, 246, 0.08); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+          <p><strong>الشرح:</strong> نستخدم "How much" للأشياء التي نعد (مثل المال والماء) و "How many" للأشياء التي نعد (مثل التفاح والقمصان).</p>
+          <ul style="list-style: none; padding-left: 0; margin-top: 1rem;">
+            <li>✓ How much + uncountable noun (money, water, time)</li>
+            <li>✓ How many + countable noun (apples, shirts, books)</li>
+          </ul>
+        </div>
+        <h4>Examples:</h4>
+        <div class="practice-item">
+          <strong>1. How much money do you have?</strong><br>
+          كم مالا لديك؟
+        </div>
+        <div class="practice-item">
+          <strong>2. How many shirts do you want?</strong><br>
+          كم قميص تريد؟
+        </div>
+        <div class="practice-item">
+          <strong>3. How much is this? It costs 100 dirhams.</strong><br>
+          كم السعر؟ يكلف 100 درهم.
+        </div>
+        <div class="practice-item">
+          <strong>4. How many pairs of shoes do you have?</strong><br>
+          كم زوج أحذية لديك؟
+        </div>
+        <div class="practice-item">
+          <strong>5. How much does this bag cost?</strong><br>
+          كم تكلف هذه الحقيبة؟
+        </div>
+      </div>
+
+      <!-- DIALOGUE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💬 Real-Life Dialogue</h3>
+        <div class="dialogue">
+          <div class="speaker">Customer:</div>
+          <div>How much is this shirt?</div>
+          <br>
+          <div class="speaker">Shopkeeper:</div>
+          <div>It is 150 dirhams. Do you like it?</div>
+          <br>
+          <div class="speaker">Customer:</div>
+          <div>It is nice, but it is expensive. Do you have a discount?</div>
+          <br>
+          <div class="speaker">Shopkeeper:</div>
+          <div>Yes, I have a 15% discount today.</div>
+          <br>
+          <div class="speaker">Customer:</div>
+          <div>OK, that is good. How many colors do you have?</div>
+          <br>
+          <div class="speaker">Shopkeeper:</div>
+          <div>We have blue, red, and black. What color do you want?</div>
+          <br>
+          <div class="speaker">Customer:</div>
+          <div>I want the blue one. How much will it be with the discount?</div>
+          <br>
+          <div class="speaker">Shopkeeper:</div>
+          <div>127.5 dirhams. Here is your change.</div>
+        </div>
+        <div class="ar" style="margin-top: 1rem; padding: 1rem; background: rgba(16, 185, 129, 0.08); border-radius: 8px;">
+          <p><strong>الترجمة العربية:</strong></p>
+          <p><strong>العميل:</strong> كم سعر هذا القميص؟</p>
+          <p><strong>صاحب المتجر:</strong> 150 درهما. هل تحبه؟</p>
+          <p><strong>العميل:</strong> جميل، لكنه غالي. هل عندك خصم؟</p>
+          <p><strong>صاحب المتجر:</strong> نعم، عندي خصم 15% اليوم.</p>
+          <p><strong>العميل:</strong> حسنا، هذا جيد. كم لون عندك؟</p>
+          <p><strong>صاحب المتجر:</strong> عندنا أزرق وأحمر وأسود. أي لون تريد؟</p>
+          <p><strong>العميل:</strong> أريد الأزرق. كم السعر مع الخصم؟</p>
+          <p><strong>صاحب المتجر:</strong> 127.5 درهما. هنا فكتك.</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>✏️ Practice Exercises</h3>
+        
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Fill in the blanks (How much/How many):</h4>
+          <div class="practice-item">
+            1. ___ is this shirt? (How much / How many)
+          </div>
+          <div class="practice-item">
+            2. ___ shirts do you want? (How much / How many)
+          </div>
+          <div class="practice-item">
+            3. ___ money do you have? (How much / How many)
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Multiple Choice:</h4>
+          <div class="practice-item">
+            <strong>Is 150 dirhams expensive or cheap?</strong><br>
+            <div style="margin-top: 0.5rem;">
+              <div class="mcq-option">A) Cheap</div>
+              <div class="mcq-option">B) Expensive</div>
+              <div class="mcq-option">C) Not sure</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Translation (Arabic to English):</h4>
+          <div class="practice-item">
+            1. كم سعر هذه الحقيبة؟
+          </div>
+          <div class="practice-item">
+            2. أنا أريد قميصا أزرق.
+          </div>
+        </div>
+      </div>
+
+      <!-- WRITING TASK -->
+      <div style="margin-bottom: 2rem;">
+        <div class="writing-task">
+          <h4>✍️ Writing Task</h4>
+          <p><strong>A Day of Shopping</strong></p>
+          <p>Write 8-10 sentences about a shopping experience. What did you buy? How much did it cost? Was it expensive or cheap?</p>
+          <p><em>Example: "Last Saturday, I went to the shop. I wanted to buy a new shirt and shoes. The shirt cost 120 dirhams. The shoes were 200 dirhams..."</em></p>
+        </div>
+      </div>
+
+      <!-- TIPS -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💡 Smart Learning Tips</h3>
+        <ul class="tips-list">
+          <li>Practice: "How much is...?" when you go shopping.</li>
+          <li>Remember: countable things need "How many", uncountable need "How much".</li>
+          <li>Learn numbers: 1 to 100. They are essential.</li>
+          <li>Practice with real prices in your currency.</li>
+          <li>Tell a friend about something you want to buy in English.</li>
+        </ul>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="summary-box">
+        <h3>📋 Unit Summary</h3>
+        <ul>
+          <li>You learned 20 words about shopping and money.</li>
+          <li>"How much" for uncountable, "How many" for countable.</li>
+          <li>You can ask prices and buy things in English.</li>
+          <li>Practice at real shops when you can.</li>
+        </ul>
+      </div>
+
+      <!-- ACHIEVEMENT -->
+      <div class="achievement">
+        <div class="achievement-icon">🎉</div>
+        <div class="achievement-text">Unit 5 Completed ✅</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIT 6 -->
+<section id="section-9">
+  <div class="container">
+    <div class="card">
+      <div class="unit-header">
+        <div>
+          <h2>Unit 6: Travel & Places<br><span class="ar">السفر والأماكن</span></h2>
+        </div>
+        <span class="level-badge">A2</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 60%"></div>
+      </div>
+
+      <!-- VOCABULARY -->
+      <div style="margin-bottom: 2rem;">
+        <h3>📖 Vocabulary (20 Words)</h3>
+        <table>
+          <tr>
+            <th>English</th>
+            <th>Arabic</th>
+            <th>Example Sentence</th>
+          </tr>
+          <tr>
+            <td>travel</td>
+            <td class="ar">يسافر</td>
+            <td>I love to travel in summer.</td>
+          </tr>
+          <tr>
+            <td>airport</td>
+            <td class="ar">مطار</td>
+            <td>The airport is far from the city.</td>
+          </tr>
+          <tr>
+            <td>hotel</td>
+            <td class="ar">فندق</td>
+            <td>We stayed in a nice hotel.</td>
+          </tr>
+          <tr>
+            <td>beach</td>
+            <td class="ar">شاطئ</td>
+            <td>The beach is very beautiful.</td>
+          </tr>
+          <tr>
+            <td>mountain</td>
+            <td class="ar">جبل</td>
+            <td>We climbed the mountain yesterday.</td>
+          </tr>
+          <tr>
+            <td>city</td>
+            <td class="ar">مدينة</td>
+            <td>Marrakech is a big city.</td>
+          </tr>
+          <tr>
+            <td>street</td>
+            <td class="ar">شارع</td>
+            <td>The street is crowded.</td>
+          </tr>
+          <tr>
+            <td>bridge</td>
+            <td class="ar">جسر</td>
+            <td>There is a beautiful bridge here.</td>
+          </tr>
+          <tr>
+            <td>train</td>
+            <td class="ar">قطار</td>
+            <td>The train is fast and clean.</td>
+          </tr>
+          <tr>
+            <td>bus</td>
+            <td class="ar">حافلة</td>
+            <td>I take the bus to work.</td>
+          </tr>
+          <tr>
+            <td>car</td>
+            <td class="ar">سيارة</td>
+            <td>My car is white.</td>
+          </tr>
+          <tr>
+            <td>ticket</td>
+            <td class="ar">تذكرة</td>
+            <td>How much is the ticket?</td>
+          </tr>
+          <tr>
+            <td>map</td>
+            <td class="ar">خريطة</td>
+            <td>I need a map of the city.</td>
+          </tr>
+          <tr>
+            <td>direction</td>
+            <td class="ar">اتجاه</td>
+            <td>Which direction is the hotel?</td>
+          </tr>
+          <tr>
+            <td>left</td>
+            <td class="ar">يسار</td>
+            <td>Turn left at the next corner.</td>
+          </tr>
+          <tr>
+            <td>right</td>
+            <td class="ar">يمين</td>
+            <td>Turn right and continue.</td>
+          </tr>
+          <tr>
+            <td>straight</td>
+            <td class="ar">مباشرة</td>
+            <td>Go straight ahead.</td>
+          </tr>
+          <tr>
+            <td>near</td>
+            <td class="ar">قريب</td>
+            <td>The restaurant is near here.</td>
+          </tr>
+          <tr>
+            <td>far</td>
+            <td class="ar">بعيد</td>
+            <td>The station is far away.</td>
+          </tr>
+          <tr>
+            <td>passport</td>
+            <td class="ar">جواز السفر</td>
+            <td>Don't forget your passport.</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- GRAMMAR -->
+      <div style="margin-bottom: 2rem;">
+        <h3>🎯 Grammar: Past Simple (Regular & Irregular Verbs)</h3>
+        <div class="ar" style="background: rgba(59, 130, 246, 0.08); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+          <p><strong>الشرح:</strong> نستخدم Past Simple للأحداث التي حدثت وانتهت. الأفعال المنتظمة نضيف "ed" وبعضها أفعال شاذة تتغير كليا.</p>
+          <ul style="list-style: none; padding-left: 0; margin-top: 1rem;">
+            <li>✓ Regular: walk → walked, play → played</li>
+            <li>✓ Irregular: go → went, see → saw, eat → ate</li>
+          </ul>
+        </div>
+        <h4>Examples:</h4>
+        <div class="practice-item">
+          <strong>1. I traveled to Paris last year.</strong><br>
+          سافرت إلى باريس السنة الماضية.
+        </div>
+        <div class="practice-item">
+          <strong>2. We stayed in a beautiful hotel.</strong><br>
+          نزلنا في فندق جميل.
+        </div>
+        <div class="practice-item">
+          <strong>3. She saw the mountain from the window.</strong><br>
+          رأت الجبل من النافذة.
+        </div>
+        <div class="practice-item">
+          <strong>4. He took the train yesterday.</strong><br>
+          أخذ القطار أمس.
+        </div>
+        <div class="practice-item">
+          <strong>5. They visited the beach last summer.</strong><br>
+          زاروا الشاطئ الصيف الماضي.
+        </div>
+      </div>
+
+      <!-- DIALOGUE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💬 Real-Life Dialogue</h3>
+        <div class="dialogue">
+          <div class="speaker">Tourist:</div>
+          <div>Excuse me, how can I get to the beach?</div>
+          <br>
+          <div class="speaker">Local:</div>
+          <div>Go straight on this street for 2 kilometers. Then turn left.</div>
+          <br>
+          <div class="speaker">Tourist:</div>
+          <div>Is it near here?</div>
+          <br>
+          <div class="speaker">Local:</div>
+          <div>No, it is about 5 kilometers away. You can take a taxi or a bus.</div>
+          <br>
+          <div class="speaker">Tourist:</div>
+          <div>What is the best time to visit?</div>
+          <br>
+          <div class="speaker">Local:</div>
+          <div>In the morning, it is quiet and beautiful. In summer, it is very crowded.</div>
+          <br>
+          <div class="speaker">Tourist:</div>
+          <div>Thank you very much for your help.</div>
+          <br>
+          <div class="speaker">Local:</div>
+          <div>You are welcome. Enjoy your visit!</div>
+        </div>
+        <div class="ar" style="margin-top: 1rem; padding: 1rem; background: rgba(16, 185, 129, 0.08); border-radius: 8px;">
+          <p><strong>الترجمة العربية:</strong></p>
+          <p><strong>السائح:</strong> عذرا، كيف أصل إلى الشاطئ؟</p>
+          <p><strong>السكاني:</strong> سير مباشرة في هذا الشارع لمدة كيلومترين. ثم انعطف يسارا.</p>
+          <p><strong>السائح:</strong> هل هو قريب من هنا؟</p>
+          <p><strong>السكاني:</strong> لا، هو حوالي 5 كيلومترات. يمكنك أن تأخذ تاكسي أو حافلة.</p>
+          <p><strong>السائح:</strong> ما أفضل وقت للزيارة؟</p>
+          <p><strong>السكاني:</strong> في الصباح، يكون هادئا وجميلا. في الصيف، يكون مزدحما جدا.</p>
+          <p><strong>السائح:</strong> شكرا جزيلا لك.</p>
+          <p><strong>السكاني:</strong> أهلا وسهلا. استمتع بزيارتك!</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>✏️ Practice Exercises</h3>
+        
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Fill in the blanks (Past Simple):</h4>
+          <div class="practice-item">
+            1. I ___ to the beach last summer. (go / went)
+          </div>
+          <div class="practice-item">
+            2. We ___ the train yesterday. (take / took)
+          </div>
+          <div class="practice-item">
+            3. She ___ a beautiful hotel. (see / saw)
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Multiple Choice:</h4>
+          <div class="practice-item">
+            <strong>Where is the beach in the dialogue?</strong><br>
+            <div style="margin-top: 0.5rem;">
+              <div class="mcq-option">A) 2 kilometers away</div>
+              <div class="mcq-option">B) 5 kilometers away</div>
+              <div class="mcq-option">C) Near the street</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Translation (Arabic to English):</h4>
+          <div class="practice-item">
+            1. سافرت إلى الرباط أمس.
+          </div>
+          <div class="practice-item">
+            2. رأيت جبلا جميلا.
+          </div>
+        </div>
+      </div>
+
+      <!-- WRITING TASK -->
+      <div style="margin-bottom: 2rem;">
+        <div class="writing-task">
+          <h4>✍️ Writing Task</h4>
+          <p><strong>A Trip You Remember</strong></p>
+          <p>Write 10-12 sentences about a trip you took. Where did you go? What did you see? What did you do? Was it fun?</p>
+          <p><em>Example: "Last summer, I traveled to Essaouira. I went by train. The journey was beautiful. I stayed in a hotel near the beach..."</em></p>
+        </div>
+      </div>
+
+      <!-- TIPS -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💡 Smart Learning Tips</h3>
+        <ul class="tips-list">
+          <li>Make a list of irregular verbs. Learn 3 every day.</li>
+          <li>When you see a photo of a place, describe it in English.</li>
+          <li>Practice: "I went... I saw... I stayed..." with your real experiences.</li>
+          <li>Watch travel videos in English with subtitles.</li>
+          <li>Learn compass directions: North, South, East, West.</li>
+        </ul>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="summary-box">
+        <h3>📋 Unit Summary</h3>
+        <ul>
+          <li>You learned 20 words about travel and places.</li>
+          <li>Past Simple: regular verbs + ed, irregular verbs change completely.</li>
+          <li>You can describe trips and give directions.</li>
+          <li>Practice irregular verbs every day until they are automatic.</li>
+        </ul>
+      </div>
+
+      <!-- ACHIEVEMENT -->
+      <div class="achievement">
+        <div class="achievement-icon">🎉</div>
+        <div class="achievement-text">Unit 6 Completed ✅</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIT 7 -->
+<section id="section-10">
+  <div class="container">
+    <div class="card">
+      <div class="unit-header">
+        <div>
+          <h2>Unit 7: Technology & Internet<br><span class="ar">التكنولوجيا والإنترنت</span></h2>
+        </div>
+        <span class="level-badge">A2</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 70%"></div>
+      </div>
+
+      <!-- VOCABULARY -->
+      <div style="margin-bottom: 2rem;">
+        <h3>📖 Vocabulary (20 Words)</h3>
+        <table>
+          <tr>
+            <th>English</th>
+            <th>Arabic</th>
+            <th>Example Sentence</th>
+          </tr>
+          <tr>
+            <td>computer</td>
+            <td class="ar">كمبيوتر</td>
+            <td>I use a computer for work.</td>
+          </tr>
+          <tr>
+            <td>phone</td>
+            <td class="ar">هاتف</td>
+            <td>My phone is very modern.</td>
+          </tr>
+          <tr>
+            <td>internet</td>
+            <td class="ar">إنترنت</td>
+            <td>The internet is fast here.</td>
+          </tr>
+          <tr>
+            <td>email</td>
+            <td class="ar">بريد إلكتروني</td>
+            <td>Send me an email.</td>
+          </tr>
+          <tr>
+            <td>website</td>
+            <td class="ar">موقع إلكتروني</td>
+            <td>This website has good information.</td>
+          </tr>
+          <tr>
+            <td>app</td>
+            <td class="ar">تطبيق</td>
+            <td>I use this app every day.</td>
+          </tr>
+          <tr>
+            <td>video</td>
+            <td class="ar">فيديو</td>
+            <td>I watch videos on YouTube.</td>
+          </tr>
+          <tr>
+            <td>download</td>
+            <td class="ar">تحميل</td>
+            <td>I download music from the internet.</td>
+          </tr>
+          <tr>
+            <td>upload</td>
+            <td class="ar">رفع</td>
+            <td>I upload photos to social media.</td>
+          </tr>
+          <tr>
+            <td>password</td>
+            <td class="ar">كلمة المرور</td>
+            <td>Keep your password safe.</td>
+          </tr>
+          <tr>
+            <td>profile</td>
+            <td class="ar">ملف شخصي</td>
+            <td>My profile has my photo.</td>
+          </tr>
+          <tr>
+            <td>follow</td>
+            <td class="ar">يتابع</td>
+            <td>I follow many accounts on social media.</td>
+          </tr>
+          <tr>
+            <td>like</td>
+            <td class="ar">يعجب (لايك)</td>
+            <td>I like posts from my friends.</td>
+          </tr>
+          <tr>
+            <td>comment</td>
+            <td class="ar">تعليق</td>
+            <td>Leave a comment on my post.</td>
+          </tr>
+          <tr>
+            <td>game</td>
+            <td class="ar">لعبة</td>
+            <td>I play online games with friends.</td>
+          </tr>
+          <tr>
+            <td>screen</td>
+            <td class="ar">شاشة</td>
+            <td>The screen is very clear.</td>
+          </tr>
+          <tr>
+            <td>keyboard</td>
+            <td class="ar">لوحة المفاتيح</td>
+            <td>This keyboard is comfortable.</td>
+          </tr>
+          <tr>
+            <td>mouse</td>
+            <td class="ar">ماوس</td>
+            <td>Where is the computer mouse?</td>
+          </tr>
+          <tr>
+            <td>online</td>
+            <td class="ar">عبر الإنترنت</td>
+            <td>I shop online sometimes.</td>
+          </tr>
+          <tr>
+            <td>social media</td>
+            <td class="ar">وسائل التواصل</td>
+            <td>Social media connects people.</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- GRAMMAR -->
+      <div style="margin-bottom: 2rem;">
+        <h3>🎯 Grammar: Can/Can't (Ability & Possibility)</h3>
+        <div class="ar" style="background: rgba(59, 130, 246, 0.08); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+          <p><strong>الشرح:</strong> "Can" تعني "يستطيع" و "Can't" تعني "لا يستطيع". نستخدمها للقدرة والإمكانية.</p>
+          <p style="margin-top: 0.8rem;"><strong>الصيغة:</strong> Subject + can/can't + verb (بدون s)</p>
+        </div>
+        <h4>Examples:</h4>
+        <div class="practice-item">
+          <strong>1. I can use a computer very well.</strong><br>
+          أنا أستطيع استخدام الكمبيوتر جيدا جدا.
+        </div>
+        <div class="practice-item">
+          <strong>2. She can't swim, but she can play football.</strong><br>
+          هي لا تستطيع السباحة، لكنها تستطيع لعب كرة قدم.
+        </div>
+        <div class="practice-item">
+          <strong>3. They can download files from the internet.</strong><br>
+          هم يستطيعون تحميل الملفات من الإنترنت.
+        </div>
+        <div class="practice-item">
+          <strong>4. We can watch videos online.</strong><br>
+          نحن نستطيع مشاهدة الفيديوهات عبر الإنترنت.
+        </div>
+        <div class="practice-item">
+          <strong>5. He can't play this game. It is too difficult.</strong><br>
+          هو لا يستطيع لعب هذه اللعبة. هي صعبة جدا.
+        </div>
+      </div>
+
+      <!-- DIALOGUE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💬 Real-Life Dialogue</h3>
+        <div class="dialogue">
+          <div class="speaker">Ahmed:</div>
+          <div>Do you have an email account?</div>
+          <br>
+          <div class="speaker">Fatima:</div>
+          <div>Yes, I do. I use it for work and school.</div>
+          <br>
+          <div class="speaker">Ahmed:</div>
+          <div>Can you download documents?</div>
+          <br>
+          <div class="speaker">Fatima:</div>
+          <div>Yes, I can. I download pdfs from websites all the time.</div>
+          <br>
+          <div class="speaker">Ahmed:</div>
+          <div>Do you use social media?</div>
+          <br>
+          <div class="speaker">Fatima:</div>
+          <div>I use Instagram and TikTok, but I'm careful with my password.</div>
+          <br>
+          <div class="speaker">Ahmed:</div>
+          <div>Can you play online games?</div>
+          <br>
+          <div class="speaker">Fatima:</div>
+          <div>I can play simple games, but I prefer to study online.</div>
+        </div>
+        <div class="ar" style="margin-top: 1rem; padding: 1rem; background: rgba(16, 185, 129, 0.08); border-radius: 8px;">
+          <p><strong>الترجمة العربية:</strong></p>
+          <p><strong>أحمد:</strong> هل لديك بريد إلكتروني؟</p>
+          <p><strong>فاطمة:</strong> نعم، أستخدمه للعمل والدراسة.</p>
+          <p><strong>أحمد:</strong> هل تستطيعين تحميل الملفات؟</p>
+          <p><strong>فاطمة:</strong> نعم، أستطيع. أحمّل ملفات PDF من المواقع طول الوقت.</p>
+          <p><strong>أحمد:</strong> هل تستخدمين وسائل التواصل؟</p>
+          <p><strong>فاطمة:</strong> أستخدم إنستجرام وتيك توك، لكن أحافظ على كلمة المرور.</p>
+          <p><strong>أحمد:</strong> هل تستطيعين لعب الألعاب الأونلاين؟</p>
+          <p><strong>فاطمة:</strong> أستطيع لعب ألعاب بسيطة، لكن أفضل الدراسة عبر الإنترنت.</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>✏️ Practice Exercises</h3>
+        
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Fill in the blanks (can/can't):</h4>
+          <div class="practice-item">
+            1. I ___ download files from the internet. (can / can't)
+          </div>
+          <div class="practice-item">
+            2. She ___ play video games. (can / can't)
+          </div>
+          <div class="practice-item">
+            3. We ___ send emails from our phones. (can / can't)
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Multiple Choice:</h4>
+          <div class="practice-item">
+            <strong>What does Fatima use for work and school?</strong><br>
+            <div style="margin-top: 0.5rem;">
+              <div class="mcq-option">A) Instagram</div>
+              <div class="mcq-option">B) Email</div>
+              <div class="mcq-option">C) TikTok</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Translation (Arabic to English):</h4>
+          <div class="practice-item">
+            1. أستطيع استخدام الكمبيوتر جيدا.
+          </div>
+          <div class="practice-item">
+            2. هي لا تستطيع تحميل الفيديوهات.
+          </div>
+        </div>
+      </div>
+
+      <!-- WRITING TASK -->
+      <div style="margin-bottom: 2rem;">
+        <div class="writing-task">
+          <h4>✍️ Writing Task</h4>
+          <p><strong>Technology in Your Life</strong></p>
+          <p>Write 10-12 sentences about technology you use. What can you do? What can't you do? Why do you use it?</p>
+          <p><em>Example: "I use a smartphone and a laptop. I can download apps and watch videos. I can't code, but I can use social media. Technology helps me study..."</em></p>
+        </div>
+      </div>
+
+      <!-- TIPS -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💡 Smart Learning Tips</h3>
+        <ul class="tips-list">
+          <li>Practice: "I can... I can't..." with real abilities you have.</li>
+          <li>Remember: can/can't + verb (no 's' even with he/she).</li>
+          <li>Watch English videos online. Start with subtitles.</li>
+          <li>Create an email account in English if you don't have one.</li>
+          <li>Join online English learning platforms like YouTube or apps.</li>
+        </ul>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="summary-box">
+        <h3>📋 Unit Summary</h3>
+        <ul>
+          <li>You learned 20 words about technology and internet.</li>
+          <li>Can/Can't express ability and possibility.</li>
+          <li>You can talk about what you can and can't do online.</li>
+          <li>Technology is a tool to improve your English too.</li>
+        </ul>
+      </div>
+
+      <!-- ACHIEVEMENT -->
+      <div class="achievement">
+        <div class="achievement-icon">🎉</div>
+        <div class="achievement-text">Unit 7 Completed ✅</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIT 8 -->
+<section id="section-11">
+  <div class="container">
+    <div class="card">
+      <div class="unit-header">
+        <div>
+          <h2>Unit 8: Work & Future<br><span class="ar">العمل والمستقبل</span></h2>
+        </div>
+        <span class="level-badge">A2</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 80%"></div>
+      </div>
+
+      <!-- VOCABULARY -->
+      <div style="margin-bottom: 2rem;">
+        <h3>📖 Vocabulary (20 Words)</h3>
+        <table>
+          <tr>
+            <th>English</th>
+            <th>Arabic</th>
+            <th>Example Sentence</th>
+          </tr>
+          <tr>
+            <td>job</td>
+            <td class="ar">وظيفة</td>
+            <td>I want a good job in the future.</td>
+          </tr>
+          <tr>
+            <td>work</td>
+            <td class="ar">يعمل</td>
+            <td>My father works in a bank.</td>
+          </tr>
+          <tr>
+            <td>office</td>
+            <td class="ar">مكتب</td>
+            <td>The office is very modern.</td>
+          </tr>
+          <tr>
+            <td>factory</td>
+            <td class="ar">مصنع</td>
+            <td>My uncle works in a factory.</td>
+          </tr>
+          <tr>
+            <td>hospital</td>
+            <td class="ar">مستشفى</td>
+            <td>She is a doctor at the hospital.</td>
+          </tr>
+          <tr>
+            <td>engineer</td>
+            <td class="ar">مهندس</td>
+            <td>He is an engineer for a big company.</td>
+          </tr>
+          <tr>
+            <td>nurse</td>
+            <td class="ar">ممرضة</td>
+            <td>She wants to be a nurse.</td>
+          </tr>
+          <tr>
+            <td>teacher</td>
+            <td class="ar">معلم</td>
+            <td>My mother is a teacher.</td>
+          </tr>
+          <tr>
+            <td>business</td>
+            <td class="ar">عمل تجاري</td>
+            <td>He started a small business.</td>
+          </tr>
+          <tr>
+            <td>money</td>
+            <td class="ar">مال / راتب</td>
+            <td>The money is good in this job.</td>
+          </tr>
+          <tr>
+            <td>salary</td>
+            <td class="ar">راتب</td>
+            <td>The salary is 5000 dirhams per month.</td>
+          </tr>
+          <tr>
+            <td>boss</td>
+            <td class="ar">رئيس</td>
+            <td>My boss is very kind.</td>
+          </tr>
+          <tr>
+            <td>colleague</td>
+            <td class="ar">زميل عمل</td>
+            <td>I work with great colleagues.</td>
+          </tr>
+          <tr>
+            <td>skill</td>
+            <td class="ar">مهارة</td>
+            <td>English is an important skill.</td>
+          </tr>
+          <tr>
+            <td>experience</td>
+            <td class="ar">خبرة</td>
+            <td>I need more experience for this job.</td>
+          </tr>
+          <tr>
+            <td>interview</td>
+            <td class="ar">مقابلة عمل</td>
+            <td>I have an interview next week.</td>
+          </tr>
+          <tr>
+            <td>application</td>
+            <td class="ar">طلب</td>
+            <td>I sent my application yesterday.</td>
+          </tr>
+          <tr>
+            <td>future</td>
+            <td class="ar">المستقبل</td>
+            <td>My future looks bright.</td>
+          </tr>
+          <tr>
+            <td>dream</td>
+            <td class="ar">حلم</td>
+            <td>My dream is to be an engineer.</td>
+          </tr>
+          <tr>
+            <td>succeed</td>
+            <td class="ar">ينجح</td>
+            <td>I will succeed in this job.</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- GRAMMAR -->
+      <div style="margin-bottom: 2rem;">
+        <h3>🎯 Grammar: Will + Future (Simple Predictions & Plans)</h3>
+        <div class="ar" style="background: rgba(59, 130, 246, 0.08); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+          <p><strong>الشرح:</strong> "Will" نستخدمها للتحدث عن المستقبل. تستخدم مع كل الضمائر بنفس الطريقة.</p>
+          <p style="margin-top: 0.8rem;"><strong>الصيغة:</strong> Subject + will + verb (بدون s)</p>
+        </div>
+        <h4>Examples:</h4>
+        <div class="practice-item">
+          <strong>1. I will become an engineer in the future.</strong><br>
+          سأصبح مهندسا في المستقبل.
+        </div>
+        <div class="practice-item">
+          <strong>2. She will work in a hospital as a doctor.</strong><br>
+          ستعمل في مستشفى كطبيبة.
+        </div>
+        <div class="practice-item">
+          <strong>3. He will have his interview next week.</strong><br>
+          سيكون لديه مقابلة عمل الأسبوع القادم.
+        </div>
+        <div class="practice-item">
+          <strong>4. They will earn a good salary.</strong><br>
+          سيكسبون راتبا جيدا.
+        </div>
+        <div class="practice-item">
+          <strong>5. We will succeed together.</strong><br>
+          سننجح معا.
+        </div>
+      </div>
+
+      <!-- DIALOGUE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💬 Real-Life Dialogue</h3>
+        <div class="dialogue">
+          <div class="speaker">Student:</div>
+          <div>What job do you want in the future?</div>
+          <br>
+          <div class="speaker">Friend:</div>
+          <div>I want to be a doctor. I will work in a hospital.</div>
+          <br>
+          <div class="speaker">Student:</div>
+          <div>That is a great job. What skills do you need?</div>
+          <br>
+          <div class="speaker">Friend:</div>
+          <div>I need science and English. I study hard now.</div>
+          <br>
+          <div class="speaker">Student:</div>
+          <div>Will you work in Morocco or another country?</div>
+          <br>
+          <div class="speaker">Friend:</div>
+          <div>I will probably work abroad. I want experience.</div>
+          <br>
+          <div class="speaker">Student:</div>
+          <div>I think you will succeed. You are very dedicated.</div>
+          <br>
+          <div class="speaker">Friend:</div>
+          <div>Thank you! What about your future?</div>
+        </div>
+        <div class="ar" style="margin-top: 1rem; padding: 1rem; background: rgba(16, 185, 129, 0.08); border-radius: 8px;">
+          <p><strong>الترجمة العربية:</strong></p>
+          <p><strong>الطالب:</strong> ماذا تريد أن تكون وظيفتك في المستقبل؟</p>
+          <p><strong>الصديق:</strong> أريد أن أكون طبيبا. سأعمل في مستشفى.</p>
+          <p><strong>الطالب:</strong> هذه وظيفة رائعة. ما المهارات التي تحتاجها؟</p>
+          <p><strong>الصديق:</strong> أحتاج العلوم والإنجليزية. أدرس بجد الآن.</p>
+          <p><strong>الطالب:</strong> هل ستعمل في المغرب أم في دولة أخرى؟</p>
+          <p><strong>الصديق:</strong> سأعمل في الخارج على الأرجح. أريد خبرة.</p>
+          <p><strong>الطالب:</strong> أعتقد أنك ستنجح. أنت جاد جدا.</p>
+          <p><strong>الصديق:</strong> شكرا! ماذا بخصوص مستقبلك؟</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>✏️ Practice Exercises</h3>
+        
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Fill in the blanks (Will + future):</h4>
+          <div class="practice-item">
+            1. I ___ become an engineer. (will / won't)
+          </div>
+          <div class="practice-item">
+            2. She ___ work in a hospital. (will / won't)
+          </div>
+          <div class="practice-item">
+            3. We ___ have an interview next week. (will / won't)
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Multiple Choice:</h4>
+          <div class="practice-item">
+            <strong>What does the friend want to be?</strong><br>
+            <div style="margin-top: 0.5rem;">
+              <div class="mcq-option">A) Engineer</div>
+              <div class="mcq-option">B) Teacher</div>
+              <div class="mcq-option">C) Doctor</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Translation (Arabic to English):</h4>
+          <div class="practice-item">
+            1. سأعمل مهندسا في المستقبل.
+          </div>
+          <div class="practice-item">
+            2. سننجح معا في الحياة.
+          </div>
+        </div>
+      </div>
+
+      <!-- WRITING TASK -->
+      <div style="margin-bottom: 2rem;">
+        <div class="writing-task">
+          <h4>✍️ Writing Task</h4>
+          <p><strong>Your Future Job</strong></p>
+          <p>Write 12-15 sentences about your dream job. What will you do? What skills do you need? Where will you work? Why do you want this job?</p>
+          <p><em>Example: "In the future, I want to be a software engineer. I will work in a big tech company. I need to study programming and English..."</em></p>
+        </div>
+      </div>
+
+      <!-- TIPS -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💡 Smart Learning Tips</h3>
+        <ul class="tips-list">
+          <li>Practice: "I will... I won't... She will..." with your real plans.</li>
+          <li>Remember: will is the same for all people. No changes.</li>
+          <li>Learn job names: doctor, engineer, teacher, nurse, etc.</li>
+          <li>Watch career videos on YouTube in English.</li>
+          <li>Imagine your future every day and describe it in English.</li>
+        </ul>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="summary-box">
+        <h3>📋 Unit Summary</h3>
+        <ul>
+          <li>You learned 20 words about work and future.</li>
+          <li>Will + future: Subject + will + verb for predictions and plans.</li>
+          <li>You can talk about your dreams and goals.</li>
+          <li>Practice your future plans in English every day.</li>
+        </ul>
+      </div>
+
+      <!-- ACHIEVEMENT -->
+      <div class="achievement">
+        <div class="achievement-icon">🎉</div>
+        <div class="achievement-text">Unit 8 Completed ✅</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIT 9 -->
+<section id="section-12">
+  <div class="container">
+    <div class="card">
+      <div class="unit-header">
+        <div>
+          <h2>Unit 9: Opinions & Arguments<br><span class="ar">الآراء والحجج</span></h2>
+        </div>
+        <span class="level-badge">B1</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 90%"></div>
+      </div>
+
+      <!-- VOCABULARY -->
+      <div style="margin-bottom: 2rem;">
+        <h3>📖 Vocabulary (20 Words)</h3>
+        <table>
+          <tr>
+            <th>English</th>
+            <th>Arabic</th>
+            <th>Example Sentence</th>
+          </tr>
+          <tr>
+            <td>opinion</td>
+            <td class="ar">رأي</td>
+            <td>In my opinion, education is important.</td>
+          </tr>
+          <tr>
+            <td>agree</td>
+            <td class="ar">يتفق</td>
+            <td>I agree with your idea.</td>
+          </tr>
+          <tr>
+            <td>disagree</td>
+            <td class="ar">يختلف الرأي</td>
+            <td>I disagree with that statement.</td>
+          </tr>
+          <tr>
+            <td>think</td>
+            <td class="ar">يعتقد</td>
+            <td>I think technology is useful.</td>
+          </tr>
+          <tr>
+            <td>believe</td>
+            <td class="ar">يؤمن</td>
+            <td>I believe in working hard.</td>
+          </tr>
+          <tr>
+            <td>reason</td>
+            <td class="ar">سبب</td>
+            <td>There are many reasons for this.</td>
+          </tr>
+          <tr>
+            <td>advantage</td>
+            <td class="ar">فائدة</td>
+            <td>One advantage is better health.</td>
+          </tr>
+          <tr>
+            <td>disadvantage</td>
+            <td class="ar">عيب</td>
+            <td>A disadvantage is the cost.</td>
+          </tr>
+          <tr>
+            <td>fact</td>
+            <td class="ar">حقيقة</td>
+            <td>This is a fact, not an opinion.</td>
+          </tr>
+          <tr>
+            <td>argument</td>
+            <td class="ar">حجة</td>
+            <td>Your argument is strong.</td>
+          </tr>
+          <tr>
+            <td>evidence</td>
+            <td class="ar">دليل</td>
+            <td>Do you have evidence for this?</td>
+          </tr>
+          <tr>
+            <td>support</td>
+            <td class="ar">يدعم</td>
+            <td>I support this idea.</td>
+          </tr>
+          <tr>
+            <td>oppose</td>
+            <td class="ar">يعارض</td>
+            <td>I oppose this plan.</td>
+          </tr>
+          <tr>
+            <td>example</td>
+            <td class="ar">مثال</td>
+            <td>For example, online learning is good.</td>
+          </tr>
+          <tr>
+            <td>important</td>
+            <td class="ar">مهم</td>
+            <td>This is very important.</td>
+          </tr>
+          <tr>
+            <td>significant</td>
+            <td class="ar">مهم/كبير</td>
+            <td>There is a significant difference.</td>
+          </tr>
+          <tr>
+            <td>obviously</td>
+            <td class="ar">بوضوح</td>
+            <td>Obviously, exercise is healthy.</td>
+          </tr>
+          <tr>
+            <td>however</td>
+            <td class="ar">لكن</td>
+            <td>It is good, however it is expensive.</td>
+          </tr>
+          <tr>
+            <td>therefore</td>
+            <td class="ar">لذلك</td>
+            <td>Therefore, I believe this is right.</td>
+          </tr>
+          <tr>
+            <td>conclusion</td>
+            <td class="ar">الخلاصة</td>
+            <td>In conclusion, education matters.</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- GRAMMAR -->
+      <div style="margin-bottom: 2rem;">
+        <h3>🎯 Grammar: Giving & Expressing Opinions (I think, In my opinion)</h3>
+        <div class="ar" style="background: rgba(59, 130, 246, 0.08); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+          <p><strong>الشرح:</strong> نستخدم عبارات خاصة لإعطاء رأينا. "I think" و "In my opinion" و "I believe" كلها تقول نفس المعنى لكن بطرق مختلفة.</p>
+        </div>
+        <h4>Examples:</h4>
+        <div class="practice-item">
+          <strong>1. I think education is the key to success.</strong><br>
+          أعتقد أن التعليم هو مفتاح النجاح.
+        </div>
+        <div class="practice-item">
+          <strong>2. In my opinion, social media has advantages and disadvantages.</strong><br>
+          برأيي، وسائل التواصل لها فوائد وعيوب.
+        </div>
+        <div class="practice-item">
+          <strong>3. I believe that hard work pays off.</strong><br>
+          أؤمن بأن العمل الجاد يؤتي ثماره.
+        </div>
+        <div class="practice-item">
+          <strong>4. In my view, technology is necessary today.</strong><br>
+          من وجهة نظري، التكنولوجيا ضرورية اليوم.
+        </div>
+        <div class="practice-item">
+          <strong>5. I would argue that exercise is important.</strong><br>
+          أود أن أقول إن الرياضة مهمة.
+        </div>
+      </div>
+
+      <!-- DIALOGUE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💬 Real-Life Dialogue</h3>
+        <div class="dialogue">
+          <div class="speaker">Ali:</div>
+          <div>What is your opinion about online learning?</div>
+          <br>
+          <div class="speaker">Noor:</div>
+          <div>I think it has both advantages and disadvantages.</div>
+          <br>
+          <div class="speaker">Ali:</div>
+          <div>What advantages do you see?</div>
+          <br>
+          <div class="speaker">Noor:</div>
+          <div>First, students can study at their own pace. Second, it is flexible.</div>
+          <br>
+          <div class="speaker">Ali:</div>
+          <div>What about disadvantages?</div>
+          <br>
+          <div class="speaker">Noor:</div>
+          <div>Well, students need discipline. They miss face-to-face interaction.</div>
+          <br>
+          <div class="speaker">Ali:</div>
+          <div>I agree with you. However, I believe online learning will become more popular.</div>
+          <br>
+          <div class="speaker">Noor:</div>
+          <div>Yes, I agree. Therefore, students should prepare for it.</div>
+        </div>
+        <div class="ar" style="margin-top: 1rem; padding: 1rem; background: rgba(16, 185, 129, 0.08); border-radius: 8px;">
+          <p><strong>الترجمة العربية:</strong></p>
+          <p><strong>علي:</strong> ما رأيك حول التعلم الإلكتروني؟</p>
+          <p><strong>نور:</strong> أعتقد أن له فوائد وعيوب.</p>
+          <p><strong>علي:</strong> ما الفوائد التي تراها؟</p>
+          <p><strong>نور:</strong> أولا، الطلاب يمكنهم الدراسة بسرعتهم الخاصة. ثانيا، هو مرن.</p>
+          <p><strong>علي:</strong> ماذا عن العيوب؟</p>
+          <p><strong>نور:</strong> حسنا، الطلاب يحتاجون انضباط. يفقدون التفاعل المباشر.</p>
+          <p><strong>علي:</strong> أتفق معك. لكن أؤمن أن التعلم الإلكتروني سيصبح أكثر شيوعا.</p>
+          <p><strong>نور:</strong> نعم، أتفق. لذلك يجب على الطلاب التحضير له.</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>✏️ Practice Exercises</h3>
+        
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Fill in the blanks (Opinion phrases):</h4>
+          <div class="practice-item">
+            1. ___ education is very important. (I think / I am / I do)
+          </div>
+          <div class="practice-item">
+            2. ___ my opinion, social media is useful. (In / At / By)
+          </div>
+          <div class="practice-item">
+            3. I ___ with your argument. (think / agree / believe)
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Multiple Choice:</h4>
+          <div class="practice-item">
+            <strong>What is an advantage of online learning according to Noor?</strong><br>
+            <div style="margin-top: 0.5rem;">
+              <div class="mcq-option">A) It is free</div>
+              <div class="mcq-option">B) Students can study at their own pace</div>
+              <div class="mcq-option">C) It is always fun</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Translation (Arabic to English):</h4>
+          <div class="practice-item">
+            1. أعتقد أن التكنولوجيا مهمة جدا.
+          </div>
+          <div class="practice-item">
+            2. برأيي، هذا صحيح.
+          </div>
+        </div>
+      </div>
+
+      <!-- WRITING TASK -->
+      <div style="margin-bottom: 2rem;">
+        <div class="writing-task">
+          <h4>✍️ Writing Task</h4>
+          <p><strong>An Opinion Essay</strong></p>
+          <p>Write 150-200 words about a topic you care about (technology, education, social media, etc.). Give your opinion and provide at least two reasons with examples.</p>
+          <p><em>Example: "In my opinion, technology is essential today. First, it helps us learn faster. Second, it connects people across the world. However, it can be addictive..."</em></p>
+        </div>
+      </div>
+
+      <!-- TIPS -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💡 Smart Learning Tips</h3>
+        <ul class="tips-list">
+          <li>Learn 5 opinion phrases and use them every day.</li>
+          <li>When you express an opinion, always give a reason.</li>
+          <li>Practice disagreeing respectfully: "I understand, but I think..."</li>
+          <li>Read opinion articles in English to see how others argue.</li>
+          <li>Debate with friends in English about fun topics.</li>
+        </ul>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="summary-box">
+        <h3>📋 Unit Summary</h3>
+        <ul>
+          <li>You learned 20 words for expressing opinions.</li>
+          <li>Use "I think", "In my opinion", "I believe" to give opinions.</li>
+          <li>Always support your opinion with reasons and examples.</li>
+          <li>Learn to disagree respectfully in English.</li>
+        </ul>
+      </div>
+
+      <!-- ACHIEVEMENT -->
+      <div class="achievement">
+        <div class="achievement-icon">🎉</div>
+        <div class="achievement-text">Unit 9 Completed ✅</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIT 10 -->
+<section id="section-13">
+  <div class="container">
+    <div class="card">
+      <div class="unit-header">
+        <div>
+          <h2>Unit 10: Global Topics<br><span class="ar">القضايا العالمية</span></h2>
+        </div>
+        <span class="level-badge">B1</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 100%"></div>
+      </div>
+
+      <!-- VOCABULARY -->
+      <div style="margin-bottom: 2rem;">
+        <h3>📖 Vocabulary (20 Words)</h3>
+        <table>
+          <tr>
+            <th>English</th>
+            <th>Arabic</th>
+            <th>Example Sentence</th>
+          </tr>
+          <tr>
+            <td>environment</td>
+            <td class="ar">بيئة</td>
+            <td>We must protect the environment.</td>
+          </tr>
+          <tr>
+            <td>climate</td>
+            <td class="ar">مناخ</td>
+            <td>Climate change is a serious problem.</td>
+          </tr>
+          <tr>
+            <td>pollution</td>
+            <td class="ar">تلوث</td>
+            <td>Air pollution hurts our health.</td>
+          </tr>
+          <tr>
+            <td>waste</td>
+            <td class="ar">نفايات</td>
+            <td>We produce too much waste.</td>
+          </tr>
+          <tr>
+            <td>recycle</td>
+            <td class="ar">يعيد التدوير</td>
+            <td>I recycle plastic and paper.</td>
+          </tr>
+          <tr>
+            <td>energy</td>
+            <td class="ar">طاقة</td>
+            <td>We need clean energy sources.</td>
+          </tr>
+          <tr>
+            <td>renewable</td>
+            <td class="ar">متجدد</td>
+            <td>Solar energy is renewable.</td>
+          </tr>
+          <tr>
+            <td>global warming</td>
+            <td class="ar">الاحتباس الحراري</td>
+            <td>Global warming affects oceans.</td>
+          </tr>
+          <tr>
+            <td>species</td>
+            <td class="ar">نوع (بيولوجي)</td>
+            <td>Many animal species are endangered.</td>
+          </tr>
+          <tr>
+            <td>forest</td>
+            <td class="ar">غابة</td>
+            <td>Forests are important for the planet.</td>
+          </tr>
+          <tr>
+            <td>ocean</td>
+            <td class="ar">محيط</td>
+            <td>The ocean is getting warmer.</td>
+          </tr>
+          <tr>
+            <td>natural</td>
+            <td class="ar">طبيعي</td>
+            <td>We need natural resources.</td>
+          </tr>
+          <tr>
+            <td>sustainable</td>
+            <td class="ar">مستدام</td>
+            <td>Sustainable living is important.</td>
+          </tr>
+          <tr>
+            <td>develop</td>
+            <td class="ar">ينمو</td>
+            <td>Countries want to develop.</td>
+          </tr>
+          <tr>
+            <td>poverty</td>
+            <td class="ar">فقر</td>
+            <td>Poverty is a global issue.</td>
+          </tr>
+          <tr>
+            <td>equality</td>
+            <td class="ar">مساواة</td>
+            <td>We must fight for equality.</td>
+          </tr>
+          <tr>
+            <td>education</td>
+            <td class="ar">تعليم</td>
+            <td>Education can solve many problems.</td>
+          </tr>
+          <tr>
+            <td>solution</td>
+            <td class="ar">حل</td>
+            <td>We need to find solutions fast.</td>
+          </tr>
+          <tr>
+            <td>cooperate</td>
+            <td class="ar">يتعاون</td>
+            <td>Nations must cooperate on climate.</td>
+          </tr>
+          <tr>
+            <td>responsibility</td>
+            <td class="ar">مسؤولية</td>
+            <td>We have a responsibility to Earth.</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- GRAMMAR -->
+      <div style="margin-bottom: 2rem;">
+        <h3>🎯 Grammar: Should/Shouldn't (Advice & Obligation)</h3>
+        <div class="ar" style="background: rgba(59, 130, 246, 0.08); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+          <p><strong>الشرح:</strong> "Should" تعني "يجب / ينبغي" و "Shouldn't" تعني "لا ينبغي". نستخدمها لإعطاء نصيحة أو وصف التزام.</p>
+          <p style="margin-top: 0.8rem;"><strong>الصيغة:</strong> Subject + should/shouldn't + verb (بدون s)</p>
+        </div>
+        <h4>Examples:</h4>
+        <div class="practice-item">
+          <strong>1. We should protect the environment.</strong><br>
+          يجب أن نحمي البيئة.
+        </div>
+        <div class="practice-item">
+          <strong>2. You shouldn't waste water.</strong><br>
+          لا ينبغي أن تهدر الماء.
+        </div>
+        <div class="practice-item">
+          <strong>3. Countries should use renewable energy.</strong><br>
+          يجب على الدول استخدام الطاقة المتجددة.
+        </div>
+        <div class="practice-item">
+          <strong>4. We shouldn't ignore climate change.</strong><br>
+          لا ينبغي أن نتجاهل تغير المناخ.
+        </div>
+        <div class="practice-item">
+          <strong>5. Everyone should educate themselves about pollution.</strong><br>
+          يجب على الجميع أن يتعلموا عن التلوث.
+        </div>
+      </div>
+
+      <!-- DIALOGUE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💬 Real-Life Dialogue</h3>
+        <div class="dialogue">
+          <div class="speaker">Sarah:</div>
+          <div>Do you think global warming is real?</div>
+          <br>
+          <div class="speaker">Karim:</div>
+          <div>Yes, absolutely. The planet is getting warmer every year.</div>
+          <br>
+          <div class="speaker">Sarah:</div>
+          <div>What should we do about it?</div>
+          <br>
+          <div class="speaker">Karim:</div>
+          <div>We should use renewable energy. We should also recycle more.</div>
+          <br>
+          <div class="speaker">Sarah:</div>
+          <div>What about governments?</div>
+          <br>
+          <div class="speaker">Karim:</div>
+          <div>Governments should make strict laws against pollution.</div>
+          <br>
+          <div class="speaker">Sarah:</div>
+          <div>Can individuals make a difference?</div>
+          <br>
+          <div class="speaker">Karim:</div>
+          <div>Yes! If everyone changes their habits, it will help. We all have responsibility.</div>
+        </div>
+        <div class="ar" style="margin-top: 1rem; padding: 1rem; background: rgba(16, 185, 129, 0.08); border-radius: 8px;">
+          <p><strong>الترجمة العربية:</strong></p>
+          <p><strong>سارة:</strong> هل تعتقد أن الاحتباس الحراري حقيقي؟</p>
+          <p><strong>كريم:</strong> نعم، بالتأكيد. الكوكب يسخن كل سنة.</p>
+          <p><strong>سارة:</strong> ما الذي يجب أن نفعله حيال ذلك؟</p>
+          <p><strong>كريم:</strong> يجب أن نستخدم الطاقة المتجددة. يجب أيضا أن نعيد تدوير المزيد.</p>
+          <p><strong>سارة:</strong> ماذا بخصوص الحكومات؟</p>
+          <p><strong>كريم:</strong> يجب على الحكومات وضع قوانين صارمة ضد التلوث.</p>
+          <p><strong>سارة:</strong> هل يمكن للأفراد أن يحدثوا فرقا؟</p>
+          <p><strong>كريم:</strong> نعم! إذا غيّر الجميع عاداتهم، سيساعد. لدينا جميعا مسؤولية.</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div style="margin-bottom: 2rem;">
+        <h3>✏️ Practice Exercises</h3>
+        
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Fill in the blanks (should/shouldn't):</h4>
+          <div class="practice-item">
+            1. We ___ protect the environment. (should / shouldn't)
+          </div>
+          <div class="practice-item">
+            2. You ___ waste water. (should / shouldn't)
+          </div>
+          <div class="practice-item">
+            3. Governments ___ take action on climate change. (should / shouldn't)
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Multiple Choice:</h4>
+          <div class="practice-item">
+            <strong>What does Karim say we should do?</strong><br>
+            <div style="margin-top: 0.5rem;">
+              <div class="mcq-option">A) Ignore pollution</div>
+              <div class="mcq-option">B) Use renewable energy and recycle</div>
+              <div class="mcq-option">C) Waste water</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4>Translation (Arabic to English):</h4>
+          <div class="practice-item">
+            1. يجب أن نحمي الكوكب.
+          </div>
+          <div class="practice-item">
+            2. لا ينبغي أن نهدر الموارد الطبيعية.
+          </div>
+        </div>
+      </div>
+
+      <!-- WRITING TASK -->
+      <div style="margin-bottom: 2rem;">
+        <div class="writing-task">
+          <h4>✍️ Writing Task</h4>
+          <p><strong>Global Problem & Solution</strong></p>
+          <p>Write 200+ words about a global issue (climate change, poverty, pollution, etc.). Explain the problem, why it matters, and what solutions you propose.</p>
+          <p><em>Example: "Climate change is one of the biggest problems in the world. The planet is getting warmer. This affects animals, forests, and oceans. We should use renewable energy. Governments should..."</em></p>
+        </div>
+      </div>
+
+      <!-- TIPS -->
+      <div style="margin-bottom: 2rem;">
+        <h3>💡 Smart Learning Tips</h3>
+        <ul class="tips-list">
+          <li>Read news articles in English about global topics.</li>
+          <li>Practice: "We should... Everyone shouldn't..." daily.</li>
+          <li>Watch documentaries in English about environment and climate.</li>
+          <li>Learn vocabulary by reading articles that interest you.</li>
+          <li>Discuss global issues with others in English.</li>
+        </ul>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="summary-box">
+        <h3>📋 Unit Summary</h3>
+        <ul>
+          <li>You learned 20 words about global issues.</li>
+          <li>Should/Shouldn't: Subject + should/shouldn't + verb.</li>
+          <li>You can discuss world problems and propose solutions.</li>
+          <li>Congratulations! You have reached B1 level!</li>
+        </ul>
+      </div>
+
+      <!-- ACHIEVEMENT -->
+      <div class="achievement">
+        <div class="achievement-icon">👑</div>
+        <div class="achievement-text">Unit 10 Completed - B1 MASTERY! 🎊</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL MESSAGE -->
+<section id="section-14">
+  <div class="container">
+    <div class="card" style="text-align: center; max-width: 600px;">
+      <h2 style="color: var(--accent); font-size: 2.5rem;">🌟 Congratulations! 🌟</h2>
+      <p style="font-size: 1.2rem; color: var(--text-muted); line-height: 1.8; margin-top: 2rem;">
+        You have completed the entire Master English Smartly book. From A0 to B1, you learned:
+      </p>
+      <ul style="text-align: left; max-width: 500px; margin: 2rem auto; font-size: 1.05rem; line-height: 2;">
+        <li>✓ 200 essential words for real life</li>
+        <li>✓ Grammar from basics to advanced</li>
+        <li>✓ Natural dialogue patterns</li>
+        <li>✓ Confidence in speaking and writing</li>
+        <li>✓ How to express opinions and arguments</li>
+      </ul>
+      <p style="font-size: 1.1rem; color: var(--text-muted); margin-top: 2rem;">
+        <strong>Next Steps:</strong><br>
+        Keep practicing daily. Read English books, watch movies, and speak whenever you can. Your journey doesn't end here—it continues forever.
+      </p>
+      <p style="font-size: 0.95rem; color: var(--accent); margin-top: 3rem; font-style: italic;">
+        "You didn't just learn English. You opened doors to the world."
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const sections = [
+    'section-0',
+    'section-1',
+    'section-2',
+    'section-3',
+    'section-4',
+    'section-5',
+    'section-6',
+    'section-7',
+    'section-8',
+    'section-9',
+    'section-10',
+    'section-11',
+    'section-12',
+    'section-13',
+    'section-14'
+  ];
+
+  let currentSection = 0;
+
+  const navbar = document.getElementById('navbar');
+  sections.forEach((id, index) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (index === 0 ? ' active' : '');
+    dot.onclick = () => goToSection(index);
+    navbar.appendChild(dot);
+  });
+
+  function goToSection(index) {
+    document.getElementById(sections[currentSection]).classList.remove('active');
+    currentSection = index;
+    document.getElementById(sections[currentSection]).classList.add('active');
+    updateDots();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateDots() {
+    document.querySelectorAll('.dot').forEach((dot, index) => {
+      dot.classList.toggle('active', index === currentSection);
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' && currentSection < sections.length - 1) goToSection(currentSection + 1);
+    if (e.key === 'ArrowLeft' && currentSection > 0) goToSection(currentSection - 1);
+  });
+</script>
+
+</body>
+</html>
